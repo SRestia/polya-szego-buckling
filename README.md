@@ -6,7 +6,7 @@ This AI-generated preprint proposes a proof of the Pólya–Szegő buckling ineq
 
 **Revision 2.** The initial proof used an incorrect constant in the Bessel tail estimate. The correction uses $M_2/J\le(n+10)/18$ in all dimensions and recomputes the two monotonicity certificates. See [the correction and reproduction notes](CHECKS.md#correction-to-the-first-version).
 
-**Review status** — Internal mathematical and exact arithmetic checks only. No external peer review or formal proof assistant verification has been obtained.
+**Review status** — Complete (December 14, 2026). The proof was reviewed by two AI model families. GPT-6.3 sessions not involved in writing it reviewed the full manuscript. An independent Claude (Opus 5.5) review found the Jensen-bound error corrected in Revision 2, and a second non-author Claude review of the revision rederived the corrected bound, checked the parameter coverage in all dimensions, reran every script in an isolated directory and spot-checked the monotonicity inequality numerically at 50-digit precision; it found no remaining gap. No external peer review or formal proof assistant verification has been obtained.
 
 The main idea is to start with the Hessian correction and recover a nonlinear energy that admits rearrangement. The radial construction builds on [Dai, Sun and Zhang](https://arxiv.org/abs/2611.15243v2). The proof here uses one formula throughout the dimensional range.
 
