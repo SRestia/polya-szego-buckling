@@ -1,0 +1,41 @@
+Revised buckling manuscript | 2026-12-13
+Replayed from a separate directory with assertions enabled.
+Versions
+Python 3.13.9
+python-flint 0.9.0 SymPy 1.14.0
+
+> python -B verify_local.py
+L prime OK
+L double prime OK
+g formula OK
+PX OK
+P tau OK
+P squared OK
+center derivative OK
+
+> python -B buck_monotone.py
+concavity and YZ identity OK
+Jensen lower bound and parameter coverage OK
+lower degree (11, 10, 2) positive terms 214 q^2 witnesses 49927128883200 77249131315200
+upper degree (11, 10, 2) positive terms 217 q^2 witnesses 49927128883200 77249131315200
+Both cases verified exactly.
+
+> python -B buck_monotone_integer.py
+0 (11, 10, 2) 214 18 199708515532800 308996525260800
+1 (11, 10, 2) 217 18 199708515532800 308996525260800
+
+> python -B buck_low.py
+n=2 mu=2/3 lower degrees=(11, 2) terms=30 min=11190140928 q^2=49927128883200
+n=2 mu=2/3 upper degrees=(11, 2) terms=30 min=9831186432 q^2=49927128883200
+n=3 mu=13/18 lower degrees=(11, 2) terms=30 min=12890603520 q^2=83300592761120
+n=3 mu=13/18 upper degrees=(11, 2) terms=30 min=11050352640 q^2=83300592761120
+n=4 mu=7/9 lower degrees=(11, 2) terms=30 min=14948499456 q^2=136773233541120
+n=4 mu=7/9 upper degrees=(11, 2) terms=30 min=12570329088 q^2=136773233541120
+
+> python -B buck_determinant.py
+upper (12, 42, 8, 4) 17275 positive terms, witness (0, 3, 0, 0)
+inner y<1/16 (12, 42, 8, 4) 24570 positive terms, witness (0, 1, 0, 0)
+inner y>=1/16 (12, 44, 8, 4) 19120 positive terms, witness (0, 0, 0, 0)
+outer (14, 56, 12, 6) 70798 positive terms, witness (0, 5, 0, 0)
+
+All five scripts exited with status 0.

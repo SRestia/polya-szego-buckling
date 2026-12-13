@@ -19,7 +19,7 @@ we have
 
 The computations below reduce the two strict inequalities to positivity
 of polynomials with rational coefficients. We give all the substitutions,
-positive factors, and coefficient checks. The two accompanying programs
+positive factors, and coefficient checks. The accompanying programs
 use only exact arithmetic.
 
 \subsection{Two estimates for the Bessel tail}
@@ -74,11 +74,15 @@ dimension \(n+2\) gives
       {\int_0^1\rho^{n+1}(1-\rho^2)^4\,d\rho}
  =\frac{(n+2)(n+10)}3.
 \]
-Thus \(M_2\le(n^2+12n-20)/36\le nJ/6\).
+In particular, for every \(n\ge2\),
+\[
+ 36M_2\le 4(n+2)(n+10)-3n^2-36n-60=(n+2)(n+10),
+ \qquad \frac{M_2}{J}\le\frac{n+10}{18}.
+\]
 Jensen's inequality with probabilities \(t_\ell/J\), applied to the convex
 decreasing function \(t\mapsto(1+t/(q+2))^{-1}\), now gives
 \begin{equation}\label{eq:tail-one}
- \frac{J(q+2)}{q+2+n/6}\le\beta<J,\qquad
+ \frac{J(q+2)}{q+2+(n+10)/18}\le\beta<J,\qquad
  2W+q^2\le U_1\le 2W+q^2+x^2(q+2)(J-\beta).
 \end{equation}
 The bound for \(U_1\) uses
@@ -97,16 +101,16 @@ since the \(v_\ell\) are distinct. Consequently
 To prove the remaining lower bound, set \(a=\sqrt{1-x}\),
 \(F_0=J(1-a)\). Substitution in \eqref{eq:euler-derivatives} gives
 \[
- D(T-F_0)=(T+F_0+2q-n)(T-F_0)+xR,\quad
- R=k^2-J^2+\frac{n+2}{1+a}-\frac{5(n+2)}{2a}.
+ D(T-F_0)=(T+F_0+2q-n)(T-F_0)+xR_*,\quad
+ R_*=k^2-J^2+\frac{n+2}{1+a}-\frac{5(n+2)}{2a}.
 \]
-The function \(R\) is strictly decreasing in \(x\).
+The function \(R_*\) is strictly decreasing in \(x\).
 For
 \[
  \mu(x)=\exp\left(-\int_{1/2}^x
  \frac{T(\xi)+F_0(\xi)+2q(\xi)-n}{2\xi}\,d\xi\right)
 \]
-we have \(\partial_x[\mu(T-F_0)]=\mu R/2\).
+we have \(\partial_x[\mu(T-F_0)]=\mu R_*/2\).
 At zero, \(\mu\) is asymptotic to a positive constant times \(x^{n/2}\),
 and at one to a positive constant times \((1-x)^2\), since \(T,F_0\)
 are \(O(x)\) at zero and bounded at one. Thus \(\mu(T-F_0)\) vanishes
@@ -155,18 +159,26 @@ The first coefficient check is in
 \texttt{buck\_monotone.py}. At each endpoint substitute \(W=q+x\beta\),
 then put
 \[
- C_0=6(q+2),\qquad
- \beta=J\frac{C_0+(C_0+n)t}{(C_0+n)(1+t)},\qquad
+ C_0=18(q+2),\qquad
+ \beta=J\frac{C_0+(C_0+n+10)t}{(C_0+n+10)(1+t)},\qquad
  n=2+z,\qquad t,z\ge0.
 \]
 This parametrizes the required interval because \(\beta<J\). Expand
 \[
- 9(q+2)^2(n+8q+28)^6(C_0+n)^2(1+t)^2 H_1
+ 9(q+2)^2(n+8q+28)^6(C_0+n+10)^2(1+t)^2 H_1
 \]
 in \(q,z,t\). The two polynomials have multidegree \((11,10,2)\)
 and respectively 214 and 217 nonzero coefficients, all positive.
 In each polynomial the coefficient of \(q^2 z^0 t^0\) is
-\(5182968268800\). As \(q>0\), strict positivity follows.
+\(49927128883200\). As \(q>0\), strict positivity follows.
+
+Two cross-checks are included. The integer calculation in
+\texttt{buck\_monotone\_integer.py} gives four times these polynomials.
+For $n=2,3,4$, \texttt{buck\_low.py} differentiates the quotient
+defining $\mathcal Y$ directly and uses the Jensen constants
+$2/3,13/18,7/9$, respectively. Each of its six polynomials has
+30 positive terms, including $q^2$, and no negative terms.
+No prior dimensional case of the buckling theorem is needed.
 
 
 

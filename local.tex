@@ -33,20 +33,34 @@ are essentially bounded on $\mathbb R$.
 We use $\theta=(n+12)/16$, so that
 $G=(1-r^2/k^2)/(3(1+\theta(1-r^2/k^2)))$.
 At the outer endpoint let $\delta=k-r$.  The simple zero of $p$ and
-the differential equation for $p$ give
+the differential equation give $p''(k)=mc/k$. Thus
+\[
+ p(k-\delta)=c\delta\big(1+m\delta/(2k)+O(\delta^2)\big),
+ \quad u(k-\delta)=\int_{k-\delta}^k p(t)\,dt
+ =c\delta^2/2+O(\delta^3).
+\]
+Taking the logarithmic derivative of $p$ and the ratio $u/p$ gives
 \[
  A=\delta^{-1}+\frac{m}{2k}+O(\delta),\qquad
  s=\delta/2+O(\delta^2),\qquad G=\frac{2\delta}{3k}+O(\delta^2).
 \]
 The constant term of $Z-A=G'-(2A+(m-2)C)G-2C$ is
 $-2/(3k)-4/(3k)+2/k=0$. Thus $Z-A=O(\delta)$,
-$V-Z'=O(1)$ and $y-A=O(\delta)$. All expansions here are convergent
-Laurent expansions, so the differentiated estimates used above hold.
+and $V-Z'=mC^2G-(Z-A)'=O(1)$, so $y-A=O(\delta)$.
+Indeed $p,u,G,C$ are analytic at $k$ and $p$ has a simple zero,
+so $Z-A$ has a removable singularity and $1/Z$ a simple zero.
 Integration of $f'/f=A-y$ now gives $f=1+O(\delta^2)$.
 In particular $b=O(\delta)$ and $B=L/y\to1$, since both $L$ and $y$
 equal $\delta^{-1}+m/(2k)+O(\delta)$.
-In $R=L'-(y+mC)L$ the double poles cancel and the simple pole has
-coefficient zero. This proves the asserted extension at $k$.
+More explicitly, $L$ is meromorphic there since $f'/f$ is analytic.
+As $C=-1/k+O(\delta)$, we have
+\[
+ L'=\delta^{-2}+O(1),\quad
+ (y+mC)L=\left(\delta^{-1}-\frac{m}{2k}+O(\delta)\right)
+ \left(\delta^{-1}+\frac{m}{2k}+O(\delta)\right)
+ =\delta^{-2}+O(1).
+\]
+Thus $R=L'-(y+mC)L$ has a removable singularity.
 
 At the center, write $\alpha_0=1/(n+2)$,
 $G_0=1/(3(1+\theta))$, $G_2=-1/(3k^2(1+\theta)^2)$ and
@@ -161,7 +175,8 @@ using $A'=A^2+mCA+1-mC^2$. We have thus proved
  &+(2-Bg^2-d)|\zeta|^2+(1-G)|T_0|^2 .
 \end{align*}
 Since $E>0$ and $aE\ge d^2/4$, the first line is nonnegative and
-$a\ge0$. Since $G_s\ge0$ and $0\le G\le1/3$, we have
+$a\ge0$. On this positive branch $G'<0$ by \eqref{choice} and
+$s'=sA-1<0$, so $G_s=G'/s'>0$. Since $0\le G\le1/3$, we have
 $d\le2G\le2/3$ and $2-Bg^2-d=1+a-d\ge1/3$. This proves
 \eqref{eq:calibration-local}. Finally, both divergence terms
 integrate to zero by compact support, and

@@ -22,7 +22,7 @@ everywhere on the zero set.  For $t\ge0$ set
 \[
   H(t)=\inf_{0<r<k}\{B(r)t^2-R(r)\}.
 \]
-Indeed, the derivative in $r$ of the expression in braces is
+The derivative in $r$ of the expression in braces is
 $B'(r)(t^2-y(r)^2)$.  As $B$ is nonincreasing and $y$ increases
 strictly from zero to infinity, the infimum for $t>0$ is attained at
 $r=y^{-1}(t)$.  At $t=0$ it equals $-R(0)$.  The minimizing formula
@@ -34,13 +34,16 @@ For the derivative, the difference $H(t_2)-H(t_1)$ for
 $0<t_1<t_2$ lies between
 $B(y^{-1}(t_i))(t_2^2-t_1^2)$, $i=1,2$, by evaluating at
 each minimizer.  This also gives $H'(0+)=0$ by continuity and
-boundedness of $B$.  Thus $H$ is convex and nondecreasing.
+boundedness of $B$. Since $L'=V/f^2>0$ and $y$ is strictly
+increasing, $H'(t)=2L(y^{-1}(t))$ is increasing and positive on
+$(0,\infty)$. Thus $H$ is convex and nondecreasing.
 Moreover,
 \[
  t^2\le H(t)-H(0)\le B(0)t^2,\qquad
  \lim_{t\to\infty} H(t)/t^2=1,
 \]
-since $1\le B\le B(0)$ and $H'(t)/(2t)\to B(k)=1$.
+by integrating $H'(t)=2t B(y^{-1}(t))$, since $B$ decreases to
+$B(k)=1$ and $H'(t)/(2t)\to1$.
 
 For $a\ge0$, $\xi\in\mathbb R^n$, define
 \[
@@ -63,8 +66,11 @@ then follows from dominated convergence and the subsequence criterion.
 
 We claim that the Schwarz rearrangement $F^*$ satisfies
 $\mathcal I(F^*)\le\mathcal I(F)$.  By the approximation theorem
-of Van Schaftingen \cite{VS}, iterated polarizations $F_j$
-of $F$ converge strongly to $F^*$ in $L^2(\mathbb R^n)$.
+of Van Schaftingen \cite{VS} applied to the nonnegative function
+$F\in L^2(\mathbb R^n)$, iterated polarizations $F_j$ converge
+strongly to $F^*$ in $L^2(\mathbb R^n)$. Here we take a dense
+sequence of closed half-spaces containing the origin in their
+interior and apply the first $j$ in order to $F_{j-1}$, with $F_0=F$.
 Each polarization preserves both the Dirichlet integral and
 $\mathcal I$, since at reflected pairs it just sorts the values
 and exchanges the corresponding gradient lengths.  This follows

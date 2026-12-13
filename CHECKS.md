@@ -2,12 +2,34 @@
 
 The statement under review is Theorem 1.1 in [paper.pdf](paper.pdf). The target is the sharp volume comparison in every integer dimension starting at 2, with test space given by closure of compactly supported smooth functions. A sign assumption on the first mode would change that target.
 
+## Correction to the first version
+
+An independent AI review identified a sign error in the constant term of the bound on $36M_2$ in commit `ade379f`. The correct numerator is $n^2+12n+20$. The original inference $M_2/J\le n/6$ left the argument for dimensions 2 through 4 unsupported. Rerunning the old expansion could not detect an incorrect input range.
+
+The revised argument uses $M_2/J\le(n+10)/18$ throughout. In Section 5 the parameter is now $C_0=18(q+2)$, with denominator $(C_0+n+10)(1+t)$ in the parametrization of $\beta$. The interval is wider in dimensions 2 through 4, unchanged at 5 and narrower thereafter. The determinant certificate and integral ratio lemma use separate estimates that do not require this Jensen bound.
+
+The SymPy script checks the first two Laurent coefficients, evaluates the trial integrals by binomial expansion and checks the passage to the parameter range before expanding. A second implementation in `buck_monotone_integer.py` uses integer polynomials with common denominators $K=2(q+2)(C_0+n+10)(1+t)$ and $F=3(n+8q+28)^4$. It clears $K^3F^2$ and divides exactly by $K(n+8q+28)^2$, giving four times the normalization in the text. The minimum nonzero coefficient is 18 in both integer expansions. In the paper normalization both $q^2$ coefficients are 49927128883200 and both $q^2t^2$ coefficients are 77249131315200.
+
+Sections 3 and 4 now explain the sign of the derivative in the new coordinate, the cancellation of both poles at the outer endpoint, the source of convexity and the choice of polarizations.
+
 ## Dependencies
 
 * Section 2 reconstructs the scalar flux and energy from the chosen rational function. All uses of radial positivity there depend on Proposition 5.1.
 * Section 3 uses the Hessian calibration of [Dai, Sun and Zhang, Section 2](https://arxiv.org/abs/2611.15243v2) with variable scalar coefficients. The proof includes both endpoints, the critical set and the nodal interface. The local symbolic check verifies seven identities including the center slope.
 * Section 4 applies [Van Schaftingen's approximation by polarizations](https://arxiv.org/abs/0902.0637). The variable assigning each point its upper supporting quadratic may be arbitrary. Only the lower envelope is rearranged. The ball calculation uses the actual distance from the center.
 * Section 5 uses the [Bessel product and zero formulas](https://dlmf.nist.gov/10.21), a trial function on the ball in dimension $n+2$, and two exact coefficient certificates. No finite cutoff in dimension or in the Bessel product enters the proof.
+
+## Standalone check in dimensions 2, 3 and 4
+
+Run `python buck_low.py` to differentiate the scaled quotient directly in the three affected dimensions. The variable $u$ in this script stands for $U_1=DW$. Differentiation uses the Euler equation before either endpoint bound is substituted. Multiplication by $M^6$ is performed first, followed by the other factors shown in the paper. Each resulting polynomial in $(q,t)$ has 30 positive coefficients and multidegree $(11,2)$. In each row, the witness is the coefficient of $q^2t^0$ at both endpoints.
+
+| $n$ | $M_2/J$ upper bound | Smallest positive coefficient (lower) | Smallest positive coefficient (upper) | Witness |
+| --- | --- | ---: | ---: | ---: |
+| 2 | 2/3 | 11190140928 | 9831186432 | 49927128883200 |
+| 3 | 13/18 | 12890603520 | 11050352640 | 83300592761120 |
+| 4 | 7/9 | 14948499456 | 12570329088 | 136773233541120 |
+
+See [REPLAY.txt](REPLAY.txt) for the independent-directory run of all scripts.
 
 ## Recorded exact checks
 
@@ -24,6 +46,6 @@ The variable order is $(q,z,t)$ for monotonicity and $(N,z,t,v)$ for the determi
 
 ## Scope of review
 
-Independent AI review passes checked the statement, the signs of the radial derivatives, completion of squares, the nonlinear comparison and the parameter coverage. In an early draft one denominator clearing treated a numerator of $\mathcal Y\mathcal Z$ as if it represented $\mathcal Y$. That computation was discarded. The included code stores the product as `YZ` and the proof gives the positive factor used to clear the denominator.
+Independent AI review passes examined the statement, the signs of the radial derivatives, completion of squares, the nonlinear comparison and the parameter coverage. In an early draft one denominator clearing treated a numerator of $\mathcal Y\mathcal Z$ as if it represented $\mathcal Y$. That computation was discarded. The included code stores the product as `YZ` and the proof gives the positive factor used to clear the denominator.
 
 The paper and scripts use the shift $n+12$ throughout. Trials with the unshifted parameter do not establish the claimed range. These checks are intended to aid independent review. They do not certify the analytic arguments by machine.
