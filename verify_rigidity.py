@@ -73,6 +73,8 @@ def verify(a,d,expected):
 verify(W,W+Q,b.upper)
 verify(n*F-W,n*F+W+Q,b.inner)
 S=60*q*q*F**2+20*T*q*F+3*T**2
+# The outer bound is applied slightly below q=n/8; this is legitimate since the proof
+# only needs T/q<4, i.e. q>(n-14)/8.
 verify(S,S+60*q*F*Q,b.outer)
 print("Three exact identities checked")
 D=1024

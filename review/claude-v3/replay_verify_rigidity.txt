@@ -1,0 +1,16 @@
+Local square, 2D specialization and center identities checked
+upper (12, 42, 8, 4) 17275 positive terms, witness (0, 3, 0, 0)
+inner y<1/16 (12, 42, 8, 4) 24570 positive terms, witness (0, 1, 0, 0)
+inner y>=1/16 (12, 44, 8, 4) 19120 positive terms, witness (0, 0, 0, 0)
+outer (14, 56, 12, 6) 70798 positive terms, witness (0, 5, 0, 0)
+Three exact identities checked
+2 62 63 [1800, 1890, 5005]
+3 91 92 [1800, 1890, 5005]
+4 120 121 [1800, 1890, 5005]
+47 1007 1008 [1800, 1890, 5005]
+48 1024 1025 [1800, 1890, 5005]
+
+real	0m1.796s
+user	0m0.015s
+sys	0m0.000s
+exit=0

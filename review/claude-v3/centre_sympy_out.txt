@@ -1,0 +1,4 @@
+1. radial Hessian / gradient identities OK
+2. centre deduction OK
+3. X''+(n-1)X'/r+X=0 term by term OK (series in r^2, entire)
+   Delta^2 w = -Delta w (harmonic part U+Delta U = c constant) OK

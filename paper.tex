@@ -18,8 +18,8 @@
 \maketitle
 \begin{abstract}
 We give a computer-assisted proof that a ball minimizes the first clamped buckling load among open sets of prescribed volume in $\mathbb R^n$, $n\ge2$.
-We characterize equality on arbitrary open sets. The minimizers
-are balls with at most a relatively closed set of zero $H^2$ capacity
+We characterize equality on arbitrary open sets of finite positive volume. The minimizers
+are balls with at most a relatively closed set of zero $(2,2)$-capacity
 removed, and the first eigenspace on each such set is one-dimensional.
 We choose a rational Hessian correction first, then reconstruct a scalar energy whose radial ground state realizes equality in the calibration. Convexity in the gradient and concavity in its squared length allow this energy to be bounded from opposite sides by rearrangement and a local quadratic form. The sign checks reduce to six finite polynomial expansions. The strict determinant also fixes the center of an equality case
 from the Hessian of a first mode on a single regular patch.
@@ -31,7 +31,9 @@ incorporates the correction $M_2/J\le(n+10)/18$ to the original
 Jensen estimate. AI reviews of that revision included a replay
 of the exact certificates. Version~3 adds the rigidity proof in
 Section~\ref{sec:rigidity}, using those same certificates. The
-new argument has undergone separate internal AI checks. This
+new argument has undergone internal GPT checks and an independent
+Claude review (Opus 5.5), which found it closed; its minor points
+are incorporated. This
 preprint has not been peer reviewed or formally verified.
 The \href{https://github.com/SRestia/polya-szego-buckling}{repository}
 contains the scripts and verification notes.
@@ -124,7 +126,7 @@ in version~3. Claude (Anthropic, Opus 5.5) screened the problem,
 reviewed the earlier comparison, identified the initial Jensen
 error, reviewed the correction, reran the scripts and prepared the
 version~2 release. The Claude reviews covered the inequality.
-The new equality argument was checked internally by GPT.
+The new equality argument was checked internally by GPT and reviewed independently by Claude.
 The extension of the volume result and its equality classification
 to $n\ge48$ is the contribution claimed here. We include the lower
 dimensions in the proof for uniformity.

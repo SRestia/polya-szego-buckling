@@ -18,7 +18,7 @@ The proof starts with a rational Hessian correction and reconstructs a nonlinear
 
 **Version 2** corrected the Jensen estimate with $M_2/J\le(n+10)/18$ in all dimensions and recomputed the monotonicity certificates. The earlier GPT and Claude reviews addressed the comparison. Claude identified the original error and separately rechecked the correction, including a replay of all five programs and numerical spot checks at 50-digit precision. See [the correction record](CHECKS.md#correction-to-the-first-version).
 
-**Version 3** adds Section 6. Internal GPT checks covered [the new proof](review/rigidity.md) and [strict positivity of the determinant](review/determinant.md). The five existing programs were replayed without changes. A supplementary algebra script checks the local square and an alternative determinant subdivision, including dimensions 47 and 48. No human peer review or formal verification is claimed.
+**Version 3** adds Section 6. Internal GPT checks covered [the new proof](review/rigidity.md) and [strict positivity of the determinant](review/determinant.md). An independent Claude review (Opus 5.5) of Section 6 found it closed, with only minor presentational points, now incorporated; see [review/claude-review-v3.zh.md](review/claude-review-v3.zh.md). The five existing programs were replayed without changes. A supplementary algebra script checks the local square and an alternative determinant subdivision, including dimensions 47 and 48. No human peer review or formal verification is claimed.
 
 ## Reproduce the checks
 

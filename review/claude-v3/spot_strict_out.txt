@@ -1,0 +1,99 @@
+n=2 k=3.83170597021 all_ok=True min Delta(grid)=1.50863e-6 min Delta on [.05k,.95k]=0.00784901 at r/k=0.9993 min(1+a-d)=0.954939 min(1-G)=0.822222
+   r/k=1.0e-6 Delta=0.9683950617
+   r/k=0.999999 Delta=3.222208671e-12
+centre identities n=2: 0.0 0.0 0.0
+n=3 k=4.49340945791 all_ok=True min Delta(grid)=1.53442e-6 min Delta on [.05k,.95k]=0.00795111 at r/k=0.9993 min(1+a-d)=0.959063 min(1-G)=0.827957
+   r/k=1.0e-6 Delta=0.9494919601
+   r/k=0.999999 Delta=3.277763306e-12
+centre identities n=3: 0.0 1.94e-62 0.0
+n=4 k=5.13562230184 all_ok=True min Delta(grid)=1.5602e-6 min Delta on [.05k,.95k]=0.00805202 at r/k=0.9993 min(1+a-d)=0.962062 min(1-G)=0.833333
+   r/k=1.0e-6 Delta=0.9375
+   r/k=0.999999 Delta=3.333317889e-12
+centre identities n=4: 0.0 0.0 0.0
+n=5 k=5.76345919689 all_ok=True min Delta(grid)=1.58595e-6 min Delta on [.05k,.95k]=0.00815083 at r/k=0.9993 min(1+a-d)=0.964718 min(1-G)=0.838384
+   r/k=1.0e-6 Delta=0.9296365011
+   r/k=0.999999 Delta=3.388872404e-12
+centre identities n=5: 0.0 0.0 0.0
+n=47 k=29.1755785769 all_ok=True min Delta(grid)=2.63143e-6 min Delta on [.05k,.95k]=0.0113305 at r/k=0.9993 min(1+a-d)=0.987914 min(1-G)=0.928889
+   r/k=1.0e-6 Delta=0.9446161082
+   r/k=0.999999 Delta=5.722044243e-12
+centre identities n=47: 0.0 0.0 1.94e-62
+n=48 k=29.7105088898 all_ok=True min Delta(grid)=2.65532e-6 min Delta on [.05k,.95k]=0.0114063 at r/k=0.9993 min(1+a-d)=0.988078 min(1-G)=0.929825
+   r/k=1.0e-6 Delta=0.9452573342
+   r/k=0.999999 Delta=5.777592607e-12
+centre identities n=48: 0.0 0.0 1.94e-62
+n=100 k=57.1168991601 all_ok=True min Delta(grid)=3.82946e-6 min Delta on [.05k,.95k]=0.0152036 at r/k=0.9993 min(1+a-d)=0.992923 min(1-G)=0.958333
+   r/k=1.0e-6 Delta=0.9661885246
+   r/k=0.999999 Delta=8.665867274e-12
+centre identities n=100: 0.0 0.0 0.0
+ALL OK
+n=1000 k=514.85931169 all_ok=True min Delta(grid)=1.07448e-5 min Delta on [.05k,.95k]=0.00811971 at r/k=0.9993 min(1+a-d)=0.999089 min(1-G)=0.994812
+   r/k=1.0e-6 Delta=0.9956473824
+   r/k=0.999999 Delta=5.857179609e-11
+centre identities n=1000: 0.0 3.71e-1354 1.94e-62
+Traceback (most recent call last):
+  File "G:\Projects\Ai For Math - Claude\work\review-1214\buckling_v2…Û∏Â\notes\spot_strict.py", line 111, in <module>
+    res.append(check(n))
+               ~~~~~^^^
+  File "G:\Projects\Ai For Math - Claude\work\review-1214\buckling_v2…Û∏Â\notes\spot_strict.py", line 56, in check
+    k, at = profiles(n)
+            ~~~~~~~~^^^
+  File "G:\Projects\Ai For Math - Claude\work\review-1214\buckling_v2…Û∏Â\notes\spot_strict.py", line 18, in profiles
+    k = mp.besseljzero(nu + 1, 1)
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\bessel.py", line 1017, in besseljzero
+    return +bessel_zero(ctx, 1, derivative, v, m)
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\bessel.py", line 896, in bessel_zero
+    intervals = generalized_bisection(ctx, f, low, 0.5*(r1+r2), n)
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\bessel.py", line 842, in generalized_bisection
+    signs = [ctx.sign(f(x)) for x in points]
+                      ~^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\bessel.py", line 868, in <lambda>
+    else:     f = lambda x: ctx.besselj(v,x)
+                            ~~~~~~~~~~~^^^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\bessel.py", line 74, in besselj
+    v = ctx.hypercomb(h, [n], **kwargs)
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\hypergeometric.py", line 125, in hypercomb
+    v = ctx.fprod([ctx.hyper(a_s, b_s, z, **kwargs)] + \
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\hypergeometric.py", line 219, in hyper
+    if   q == 1: return ctx._hyp0f1(b_s, z, **kwargs)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\functions\hypergeometric.py", line 307, in _hyp0f1
+    return ctx.hypsum(0, 1, (btype,), [b], z, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\mpmath\ctx_mp.py", line 708, in hypsum
+    raise ValueError(ctx._hypsum_msg % (prec, prec+extraprec))
+ValueError: hypsum() failed to converge to the requested 262 bits of accuracy
+using a working precision of 7297 bits. Try with a higher maxprec,
+maxterms, or set zeroprec.
+n=2 k=3.83170597021 all_ok=True min Delta(grid)=7.66236e-10 min Delta on [.05k,.95k]=0.0069463 at r/k=1.0 min(1+a-d)=0.954878 min(1-G)=0.822222
+   r/k=1.0e-6 Delta=0.9683950617
+   r/k=0.999999 Delta=3.222208671e-12
+  r/k= 0.1  Delta= 0.93593894  Delta/(k-r)^2= 0.078700619
+  r/k= 0.3  Delta= 0.71284341  Delta/(k-r)^2= 0.099086322
+  r/k= 0.5  Delta= 0.40926557  Delta/(k-r)^2= 0.11150154
+  r/k= 0.7  Delta= 0.16203848  Delta/(k-r)^2= 0.12262847
+  r/k= 0.9  Delta= 0.023368331  Delta/(k-r)^2= 0.15916345
+  r/k= 0.99  Delta= 0.00030928658  Delta/(k-r)^2= 0.2106574
+  r/k= 0.999  Delta= 3.2087344e-6  Delta/(k-r)^2= 0.2185493
+n=3 k=4.49340945791 all_ok=True min Delta(grid)=7.79444e-10 min Delta on [.05k,.95k]=0.00703612 at r/k=1.0 min(1+a-d)=0.958935 min(1-G)=0.827957
+   r/k=1.0e-6 Delta=0.9494919601
+   r/k=0.999999 Delta=3.277763306e-12
+  r/k= 0.1  Delta= 0.91946314  Delta/(k-r)^2= 0.056220838
+  r/k= 0.3  Delta= 0.71040274  Delta/(k-r)^2= 0.07180531
+  r/k= 0.5  Delta= 0.41679564  Delta/(k-r)^2= 0.08257169
+  r/k= 0.7  Delta= 0.1672014  Delta/(k-r)^2= 0.092012199
+  r/k= 0.9  Delta= 0.023752114  Delta/(k-r)^2= 0.11763872
+  r/k= 0.99  Delta= 0.00031405169  Delta/(k-r)^2= 0.15554253
+  r/k= 0.999  Delta= 3.2633833e-6  Delta/(k-r)^2= 0.16162781
+n=48 k=29.7105088898 all_ok=True min Delta(grid)=1.37335e-9 min Delta on [.05k,.95k]=0.0100068 at r/k=1.0 min(1+a-d)=0.988078 min(1-G)=0.929825
+   r/k=1.0e-6 Delta=0.9452573342
+   r/k=0.999999 Delta=5.777592607e-12
+  r/k= 0.1  Delta= 0.90445419  Delta/(k-r)^2= 0.0012649733
+  r/k= 0.3  Delta= 0.66000027  Delta/(k-r)^2= 0.0015259062
+  r/k= 0.5  Delta= 0.39550002  Delta/(k-r)^2= 0.0017921994
+  r/k= 0.7  Delta= 0.19688103  Delta/(k-r)^2= 0.0024782276
+  r/k= 0.9  Delta= 0.036485908  Delta/(k-r)^2= 0.0041333766
+  r/k= 0.99  Delta= 0.00045954733  Delta/(k-r)^2= 0.0052060708
+  r/k= 0.999  Delta= 5.6014907e-6  Delta/(k-r)^2= 0.006345757
