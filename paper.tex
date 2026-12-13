@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.24in}
+\setlength{\textheight}{8.75in}
+\setlength{\oddsidemargin}{0.13in}
+\setlength{\topmargin}{-0.46in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The first clamped buckling load in every dimension\\[4pt]
+\large A nonlinear rearrangement proof of the P\'olya--Szeg\H{o} inequality}
+\author{AI-generated research manuscript}
+\date{13 December 2026 \quad$\cdot$\quad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof that a ball minimizes the first clamped buckling load among open sets of prescribed volume in $\mathbb R^n$, $n\ge2$.
+We choose a rational Hessian correction first, then reconstruct a scalar energy whose radial ground state realizes equality in the calibration. Convexity in the gradient and concavity in its squared length allow this energy to be bounded from opposite sides by rearrangement and a local quadratic form. The sign checks reduce to six finite polynomial expansions. Reproduction scripts accompany the proof.
+\end{abstract}
+\section{Statement and strategy}
+Write $j_{\nu,i}$ for the $i$th positive zero of $J_\nu$ and $\omega_n$ for the volume of the Euclidean unit ball. Let $H^2_0(\Omega)$ denote the closure of $C_c^\infty(\Omega)$ in $H^2$, with zero extension understood.
+\begin{theorem}\label{main}
+If $n\ge 2$ and $\Omega\subset\mathbb R^n$ is open with $0<|\Omega|<\infty$, then
+\[
+ \Lambda_1(\Omega)=
+ \inf_{0\ne U\in H^2_0(\Omega)}
+ \frac{\int_\Omega |\Delta U|^2}{\int_\Omega|\nabla U|^2}
+ \ \ge\ j_{n/2,1}^2\left(\frac{\omega_n}{|\Omega|}\right)^{2/n}.
+\]
+The bound is attained on balls.
+\end{theorem}
+The problem goes back to P\'olya and Szeg\H{o} \cite{PS}.
+We build on the radial transformation, the divergence corrections and the full Hessian decomposition of Dai, Sun and Zhang \cite{DSZ}, who describe earlier planar work by Tang and Zhang and prove the inequality in dimensions $2$ through $47$. Their comparison with the first Dirichlet eigenvalue on the same set leads to a determinant whose boundary coefficient changes sign in dimension $48$ \cite[Proposition 5.9]{DSZ}.
+
+Here the volume constraint enters through a scalar energy $F^2 H(|\nabla F|/F)$ that admits rearrangement and a quadratic upper support. We design it by solving backwards from the correction in the Hessian identity. The shift $n+12$ in \eqref{choice} gives a single argument for all dimensions, independent of prior dimensional ranges of the buckling inequality. We make no claim about a same-domain Dirichlet comparison or rigidity.
+
+\section{Recovering the scalar energy}
+Set $m=n-1$, $\nu=n/2-1$, $k=j_{\nu+1,1}$ and normalize the volume to that of the centered ball $B_k$ of radius $k$. For $0<r<k$ put
+\[
+ X(r)=2^\nu\Gamma(\nu+1)r^{-\nu}J_\nu(r),\quad
+ c=-X(k),\quad u=X+c,\quad p=-X',\quad s=u/p .
+\]
+We use the standard Bessel identities, interlacing, asymptotics of zeros and product formula \cite{DLMF}. In particular $p$ is a positive multiple of $r^{-\nu}J_{\nu+1}(r)$, $p(k)=0$, $p'(k)=-c<0$, $X(0)=1$ and
+\[
+ X''+mX'/r+X=0,\qquad
+ p''+mp'/r+(1-m/r^2)p=0 .
+\]
+As in \cite[Lemma 2.1]{DSZ}, $s$ decreases from infinity to zero.
+Indeed the canonical product for $p$ gives $(\log p)''<0$. Set $A=-p'/p$ and $C=-1/r$. If $A>0$ at $r$, then $p(t)\le p(r)e^{-A(r)(t-r)}$ for $r<t<k$ and $s(r)<1/A(r)$. Hence always $s'=sA-1<0$. We may view radial quantities as functions of $s$ with derivative denoted by a subscript $s$. Primes denote radial derivatives. We have
+\[
+ C'=C^2,\qquad A'=A^2+mAC+1-mC^2 .
+\]
+Choose $x=r^2/k^2$ and define
+\begin{equation}\label{choice}
+ G=\frac{1-x}{3(1+(n+12)(1-x)/16)},\qquad
+ d=2G-sG_s,\qquad E=\frac{1+(m-1)G}{m}.
+\end{equation}
+Set
+\begin{align*}
+ V&=A'+mC^2G,\qquad Z=G'-(2A+(m-2)C)G+A-2C,\\
+ y&=A+\frac{V-Z'}{2Z}.
+\end{align*}
+Section~\ref{sec:signs} proves directly from these definitions that
+\begin{equation}\label{conditions}
+ Z,V,y>0,\qquad \frac{y'}y>\frac{V}{Z},\qquad
+ 1-\frac Z y\left(\frac{1-sy}{1-sA}\right)^2>\frac{d^2}{4E}.
+\end{equation}
+In particular $y$ increases. Define $f>0$ by $f'/f=A-y$ with $f(k)=1$.
+The endpoint expansion below shows that the integral defining $\log f$ converges at $k$. Put
+\[
+ L=Z/f^2,\qquad B=L/y,\qquad R=L'-(y+mC)L .
+\]
+The point of the definitions is that $y=-(\log(p f))'$ and the scalar flux $L$ satisfies a compatible differential equation. Indeed
+\[
+ V'=(2A+mC)V+mC^2Z,\qquad Z'=V+2(A-y)Z,
+\]
+by differentiation and the equation for $A$. Therefore
+\begin{align*}
+ L'&=V/f^2>0,& L''&=(2y+mC)L'+mC^2 L,\\
+ B'/B&=V/Z-y'/y<0,& R'&=yL'-y'L=B'y^2.
+\end{align*}
+These identities supply both the divergence cancellation and the sharp scalar inequality.
+
+\input{local}
+\input{rearrange}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming \eqref{conditions}]
+Take $|\Omega|=|B_k|$. By \eqref{eq:local-g} and \eqref{conditions} the hypothesis of Proposition~\ref{prop:local} holds. Its $F$, extended by zero, satisfies Proposition~\ref{prop:volume-comparison} with $\rho$ the measurable radial parameter assigned in Proposition~\ref{prop:local} (and zero outside $\Omega$). Thus $\int|\Delta U|^2\ge\int|\nabla U|^2$ on $C_c^\infty(\Omega)$ and by density on $H^2_0(\Omega)$. Complex functions follow by taking real and imaginary parts. A function with zero gradient has constant zero extension in $L^2(\mathbb R^n)$, hence vanishes.
+
+On $B_k$ the radial function $u$ is smooth up to the boundary, with $u(k)=u'(k)=0$, and belongs to $H^2_0(B_k)$. Indeed, cutting off in a layer of thickness $\epsilon$ gives convergence in $H^2$ because $u=O(\epsilon^2)$ and $|\nabla u|=O(\epsilon)$ in that layer. Since $\Delta u=-X$, we have $\Delta^2u=-\Delta u$. Testing by $u$ shows equality. The quotient scales under dilation by a factor $\lambda$ as $\lambda^{-2}$. Taking $\lambda=k(\omega_n/|\Omega|)^{1/n}$ now gives the result for any volume.
+\end{proof}
+\input{signs}
+\begin{thebibliography}{9}
+\bibitem{PS} G. P\'olya and G. Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
+\bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Proof of the P\'olya--Szeg\H{o} conjecture up to dimension 47}, arXiv:2611.15243v2, 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 10, in particular Sections 10.2, 10.6 and 10.21.
+\bibitem{VS} J. Van Schaftingen, \emph{Explicit approximation of the symmetric rearrangement by polarizations}, arXiv:0902.0637.
+\end{thebibliography}
+\end{document}

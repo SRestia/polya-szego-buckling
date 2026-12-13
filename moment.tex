@@ -1,0 +1,58 @@
+\subsection{An integral ratio}
+\begin{lemma}\label{lem:moment}
+Let $j=s/[r(1-sA)]$. Then
+\[
+ 0<j\le \frac{W}{W+Q},\qquad
+ j\ge\begin{cases}
+ (n-W)/(n+W+Q),&q\le n/8,\\
+ S/(S+Q),&q>n/8,
+ \end{cases}
+ \quad S=q+\frac{T}{3}+\frac{T^2}{20q}.
+\]
+\end{lemma}
+\begin{proof}
+Put $b_i=2r^2/(j_{n/2,i}^2-r^2)$, so that $b_1=q$,
+$\sum b_i=W$, $\sum b_i^2=Q$.
+On $[0,1/q]$ write $P(v)=\prod_i(1-b_i v)$ and let $P_i$ omit factor $i$.
+Substitute $t^2=r^2(1+2v)$ in $u(r)=\int_r^k p(t)\,dt$.
+The product formula for $p(t)/t$ gives
+\[
+ \ell=\frac{s}{r}=\int_0^{1/q} P(v)\,dv,\qquad
+ M_i=\int_0^{1/q}v P_i(v)\,dv .
+\]
+All terms are nonnegative, and $\sum b_i<\infty$ justifies differentiation
+of the product and termwise integration on this interval.
+Integrating $-(vP)'$ and $-P'$ respectively gives
+\[
+ \sum b_i M_i=\ell,\qquad
+ 1=\sum b_i(\ell+b_i M_i).
+\]
+Hence $1-sA=\ell+\sum b_i^2M_i>0$ and
+$j^{-1}=1+\sum b_i^2M_i/\ell$.
+Since $M_i-M_l$ has the sign of $b_i-b_l$, the covariance of $b_i$ and
+$M_i$ with probabilities $b_i/W$ is nonnegative. This proves the upper bound.
+
+For the inner lower bound, $X=p'+mp/r$ gives
+$\ell=(n-W+cr/p)/r^2$. Since $r^2=2W+Q-W^2+nW$, replacing
+$\ell$ by the smaller $(n-W)/r^2$ in the increasing map
+$a\mapsto a/[1-(W-1)a]$ gives the claim. Both endpoint denominators
+are positive.
+
+For the outer bound it suffices to show $M_1/\ell\le 1/S$.
+Put $z=T/q$, so $0<z\le(n+2)/(2(q+2))<4$ when $q>n/8$.
+Let $\eta$ be the mean of $x$ on $[0,1]$ with density proportional
+to $P_1(x/q)$. The ratio $P_1(x/q)e^{zx}$ decreases by logarithmic
+differentiation, so by the covariance inequality against the
+density proportional to $e^{-zx}$,
+\[
+ \frac{M_1}{\ell}=\frac{\eta}{q(1-\eta)},\qquad
+ \eta\le\frac1z-\frac1{e^z-1}\le\frac1{2+z/3+z^2/20}.
+\]
+For the last inequality put $B_*=2+z/3+z^2/20$. The Taylor series gives
+$e^z-1\le U=z+z^2/2+z^3/6+5z^4/[24(5-z)]$.
+As $B_*-z>0$ on $[0,4]$ and
+\[
+ z B_*-(B_*-z)U=\frac{z^4(20+16z-3z^2)}{1440(5-z)}\ge0,
+\]
+the stated estimate follows.
+\end{proof}

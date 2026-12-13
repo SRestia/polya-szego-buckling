@@ -1,0 +1,170 @@
+\section{The local calibration and its endpoints}
+\label{sec:local}
+
+We adapt the full Hessian identity of Dai, Sun and Zhang
+(arXiv:2611.15243v2, Section 2) to the variable coefficients $B,R$.
+As before, a prime denotes differentiation in $r$.  A subscript $s$
+indicates differentiation after the change of coordinates $s=u/p$.
+Set
+\[
+ z=f_s,\qquad g=f-sz,\qquad w=-yf,\qquad b=-A-mCG+Z,
+ \qquad a=1-Bg^2.
+\]
+The identities $s'=sA-1$ and $f'=Af+w$ give
+\begin{equation}\label{eq:local-g}
+ w=-z-Ag,\qquad
+ Bg^2=\frac{Z}{y}\left(\frac{1-sy}{1-sA}\right)^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:local-endpoints}
+The normalization $f(k)=1$ is well defined. The functions $B,R$
+extend continuously to $[0,k]$, with $B(0)>0$, $R(0)>0$ and $B(k)=1$.
+Moreover $y(0)=0$, $y'(0)>0$, and $y(r)\to+\infty$ as $r\uparrow k$.
+Upon extending $f,G$ evenly and $b$ oddly in the variable $s$,
+these three functions are locally Lipschitz, and
+\[
+ f_s,\quad f-sf_s,\quad b_s,\quad b-sb_s,\quad G,\quad G_s,
+ \quad sG_s
+\]
+are essentially bounded on $\mathbb R$.
+\end{lemma}
+
+\begin{proof}
+We use $\theta=(n+12)/16$, so that
+$G=(1-r^2/k^2)/(3(1+\theta(1-r^2/k^2)))$.
+At the outer endpoint let $\delta=k-r$.  The simple zero of $p$ and
+the differential equation for $p$ give
+\[
+ A=\delta^{-1}+\frac{m}{2k}+O(\delta),\qquad
+ s=\delta/2+O(\delta^2),\qquad G=\frac{2\delta}{3k}+O(\delta^2).
+\]
+The constant term of $Z-A=G'-(2A+(m-2)C)G-2C$ is
+$-2/(3k)-4/(3k)+2/k=0$. Thus $Z-A=O(\delta)$,
+$V-Z'=O(1)$ and $y-A=O(\delta)$. All expansions here are convergent
+Laurent expansions, so the differentiated estimates used above hold.
+Integration of $f'/f=A-y$ now gives $f=1+O(\delta^2)$.
+In particular $b=O(\delta)$ and $B=L/y\to1$, since both $L$ and $y$
+equal $\delta^{-1}+m/(2k)+O(\delta)$.
+In $R=L'-(y+mC)L$ the double poles cancel and the simple pole has
+coefficient zero. This proves the asserted extension at $k$.
+
+At the center, write $\alpha_0=1/(n+2)$,
+$G_0=1/(3(1+\theta))$, $G_2=-1/(3k^2(1+\theta)^2)$ and
+$v_0=1+mG_0$.  The Bessel series gives
+$A=-1/r+\alpha_0 r+O(r^3)$. Substitution of
+$G=G_0+G_2r^2+O(r^4)$ yields
+\begin{align*}
+ V&=v_0/r^2+\alpha_0+mG_2+O(r^2),\\
+ Z&=v_0/r+\big((m+2)G_2+\alpha_0(1-2G_0)\big)r+O(r^3),\\
+ y&=\frac{(m+3)(\alpha_0G_0-G_2)}{v_0}\,r+O(r^3).
+\end{align*}
+In particular $y'(0)>0$. As $A-y+1/r$ is odd and analytic at zero,
+$f=f_{-1}/r+O(r)$ for some $f_{-1}>0$. It follows that
+$L=v_0r/f_{-1}^2+O(r^3)$, $B(0)=v_0/(f_{-1}^2 y'(0))>0$, and
+$R(0)=nv_0/f_{-1}^2>0$. Also $b=2v_0/r+O(r)$.
+Since $s$ has a simple pole at the center and a simple zero at $k$,
+we have convergent expansions as $s\to+\infty$,
+\[
+ f=\kappa s+O(s^{-1}),\qquad b=\ell s+O(s^{-1}),
+ \qquad G=G_0+O(s^{-2})
+\]
+for positive constants $\kappa,\ell$. These expansions may be
+differentiated termwise. Together with analyticity from the right
+at $s=0$ and $b(0)=0$ in the $s$ coordinate, they prove the claims
+about the extensions.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+Suppose $aE\ge d^2/4$ on $(0,k)$. For every real
+$U\in C_c^\infty(\Omega)$ there exists a nonnegative, compactly
+supported Lipschitz function $F$ on $\Omega$ such that
+\begin{equation}\label{eq:calibration-integral}
+ \int_\Omega\big((\Delta U)^2-|\nabla U|^2\big)
+ \ \ge\ \int_\Omega\big(B(r)|\nabla F|^2-R(r)F^2\big).
+\end{equation}
+Here $r$ is determined by $s(r)=|U|/|\nabla U|$ where $U$ and
+$\nabla U$ are nonzero. We use $r=0$ when $\nabla U=0$ and $r=k$
+when $U=0$ but $\nabla U\ne0$.
+\end{proposition}
+
+\begin{proof}
+Write $P=|\nabla U|$, $H=D^2U$ and $T_1(H)=(\operatorname{tr}H)I-H$.
+Using the extensions of Lemma~\ref{lem:local-endpoints}, put
+\[
+ F=P f(U/P),\qquad
+ J_1=P b(U/P)\nabla U,\qquad
+ J_2=T_1(H)\big(G(U/P)\nabla U\big).
+\]
+To justify these expressions at $P=0$, the three maps
+\[
+ (t,q)\longmapsto |q|f(t/|q|),\qquad |q|b(t/|q|),\qquad G(t/|q|)q
+\]
+have continuous extensions at $q=0$ with values $\kappa|t|,\ell t,0$,
+respectively. Their derivatives are uniformly bounded away from
+$t=0$ and $q=0$ by Lemma~\ref{lem:local-endpoints}. Integration along
+line segments, splitting at those sets and using continuity, proves
+global Lipschitz continuity. Applying the maps to $(U,\nabla U)$ shows
+that $F,J_1,J_2$ are Lipschitz with compact support in $\Omega$.
+
+We prove the almost everywhere inequality
+\begin{equation}\label{eq:calibration-local}
+ \mathcal D:=|H|^2-P^2-B|\nabla F|^2+RF^2+\operatorname{div}(J_1+J_2)
+ \ \ge\ 0 .
+\end{equation}
+On $\{P=0\}$ we have $H=0$ almost everywhere by locality of weak
+derivatives applied to the components of $\nabla U$. On this set
+$F=\kappa|U|$ and $J_1=J_2=0$, so their weak derivatives also vanish
+there almost everywhere. Hence $\mathcal D=R(0)F^2\ge0$ there.
+The set $\{U=0,P>0\}$ has measure zero.  As replacing $U$ by $-U$
+leaves all three fields unchanged, it suffices to calculate at
+points with $U,P>0$.
+
+In an orthonormal frame starting with $e=\nabla U/P$, let
+\[
+ H=\begin{pmatrix}\xi&\zeta^T\\\zeta&T\end{pmatrix},
+ \qquad \tau=\operatorname{tr}T,\qquad T_0=T-\frac{\tau}{m}I_m .
+\]
+Using $\nabla P=He$, $\nabla s=e-sHe/P$, and the vanishing divergence
+of $T_1(H)$, we obtain
+\begin{align*}
+ |\nabla F|^2&=(zP+g\xi)^2+g^2|\zeta|^2,\\
+ \operatorname{div}J_1&=b_sP^2+(2b-sb_s)P\xi+bP\tau,\\
+ \operatorname{div}J_2&=d(\xi\tau-|\zeta|^2)
+                    +G(\tau^2-|T|^2)+G_sP\tau .
+\end{align*}
+For the last line we used
+$e^TT_1(H)e=\tau$ and $e^THT_1(H)e=\xi\tau-|\zeta|^2$.
+The identities needed to complete the square are
+\begin{align*}
+ Z&=-Bfw,\qquad V=B(w^2-mCfw)+Rf^2,\\
+ G'&=b+2(A+(m-1)C)G+2C,\\
+ b'+mCG'&=Z'-V=-2Bf'w .
+\end{align*}
+Indeed, the first line follows from $Z=f^2L$, $V=f^2L'$ and
+$R=L'-(y+mC)L$. The second follows from the definition of $Z$,
+and the third uses $C'=C^2$ and $f'/f=A-y$.
+Consequently $b_s+mCG_s=-2Bzw$. Substituting this relation,
+$(1-sA)G_s=-G'$, and \eqref{eq:local-g} gives
+\begin{align*}
+ 2b-sb_s-2Bzg&=-2aA-dmC,\\
+ b+G_s&=-dA-2EmC,\\
+ -1-Bz^2+Rf^2+b_s&=aA^2+dmAC+Em^2C^2 .
+\end{align*}
+For clarity, the difference of the two sides of the last line is
+\begin{align*}
+ &Bw^2+Rf^2-(1+A^2+mC^2)-2mACG-m(m-1)C^2G+mCG'\\
+ &\qquad=V-A'-mC^2G=0,
+\end{align*}
+using $A'=A^2+mCA+1-mC^2$. We have thus proved
+\begin{align*}
+ \mathcal D={}&a(\xi-AP)^2+d(\xi-AP)(\tau-mCP)+E(\tau-mCP)^2\\
+ &+(2-Bg^2-d)|\zeta|^2+(1-G)|T_0|^2 .
+\end{align*}
+Since $E>0$ and $aE\ge d^2/4$, the first line is nonnegative and
+$a\ge0$. Since $G_s\ge0$ and $0\le G\le1/3$, we have
+$d\le2G\le2/3$ and $2-Bg^2-d=1+a-d\ge1/3$. This proves
+\eqref{eq:calibration-local}. Finally, both divergence terms
+integrate to zero by compact support, and
+$\int_\Omega |H|^2=\int_\Omega(\Delta U)^2$ by integration by parts.
+This gives \eqref{eq:calibration-integral}.
+\end{proof}

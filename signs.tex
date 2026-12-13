@@ -1,0 +1,277 @@
+\section{Sign estimates in every dimension}\label{sec:signs}
+
+We prove the following assertions for the profiles of the preceding construction.
+Here and throughout this section primes denote differentiation with respect to
+\(r\), unless a different variable is indicated explicitly.
+\begin{proposition}\label{prop:radial-signs}
+Let \(n\ge2\), \(m=n-1\), \(k=j_{n/2,1}\), and \(0<r<k\).
+For the correction
+\[
+ G=\frac{1-r^2/k^2}{3(1+((n+12)/16)(1-r^2/k^2))}
+\]
+we have
+\[
+ Z>0,\qquad V>0,\qquad y>0,\qquad
+ \frac{y'}y>\frac VZ,\qquad
+ 1-\frac Zy\left(\frac{1-sy}{1-sA}\right)^2>\frac{d^2}{4E}.
+\]
+\end{proposition}
+
+The computations below reduce the two strict inequalities to positivity
+of polynomials with rational coefficients. We give all the substitutions,
+positive factors, and coefficient checks. The two accompanying programs
+use only exact arithmetic.
+
+\subsection{Two estimates for the Bessel tail}
+Put
+\[
+ D=r\partial_r,\quad x=\frac{r^2}{k^2},\quad q=\frac{2x}{1-x},
+ \quad J=\frac{n+2}{2},
+\]
+\[
+ W=1+rA,\qquad U_1=DW,\qquad
+ T=W-q,\quad Q=U_1-2W.
+\]
+In particular \(D=2x\partial_x\). The equations for \(A\) give
+\begin{equation}\label{eq:euler-derivatives}
+ \begin{gathered}
+ Dq=q(q+2),\qquad U_1=W^2-nW+k^2 x,\\
+ DU_1=(2W-n+2)U_1+2W(n-W).
+ \end{gathered}
+\end{equation}
+Write \(\kappa_\ell=j_{n/2,\ell}\) and
+\[
+ t_\ell=\frac{2k^2}{\kappa_\ell^2-k^2}\quad(\ell\ge2),\qquad
+ v_\ell=\frac{t_\ell}{1+t_\ell/(q+2)},\qquad
+ \beta=\sum_{\ell\ge2}v_\ell .
+\]
+The canonical product for \(p(r)/r\), proportional to
+\(r^{-n/2}J_{n/2}(r)\), gives
+\[
+ W=\sum_{\ell\ge1}\frac{2r^2}{\kappa_\ell^2-r^2}
+   =q+x\beta,\qquad
+ T=x\beta,\qquad Q=q^2+x^2\sum_{\ell\ge2}v_\ell^2 .
+\]
+Indeed each summand \(a\) of \(W\) satisfies \(Da=2a+a^2\).
+The tail is analytic in a neighborhood of \([0,1]\) in the \(x\)-variable,
+by normal convergence since \(\kappa_\ell\sim\pi\ell\).
+
+Set \(J_0=\sum_{\ell\ge2} t_\ell\) and
+\(M_2=\sum_{\ell\ge2}t_\ell^2\). As \(q\to\infty\),
+\[
+ W=q+J_0-\frac{2J_0+M_2}{q}+O(q^{-2}).
+\]
+Comparing the linear and constant coefficients of the convergent Laurent
+expansions of \(q(q+2)\partial_qW\) and \(W^2-nW+k^2x\) yields
+\[
+ J_0=J,\qquad 3M_2=k^2-\frac{n^2}{4}-3n-5.
+\]
+The Dirichlet Rayleigh quotient of \((1-\rho^2)^2\) on the unit ball of
+dimension \(n+2\) gives
+\[
+ k^2\le
+ \frac{16\int_0^1\rho^{n+3}(1-\rho^2)^2\,d\rho}
+      {\int_0^1\rho^{n+1}(1-\rho^2)^4\,d\rho}
+ =\frac{(n+2)(n+10)}3.
+\]
+Thus \(M_2\le(n^2+12n-20)/36\le nJ/6\).
+Jensen's inequality with probabilities \(t_\ell/J\), applied to the convex
+decreasing function \(t\mapsto(1+t/(q+2))^{-1}\), now gives
+\begin{equation}\label{eq:tail-one}
+ \frac{J(q+2)}{q+2+n/6}\le\beta<J,\qquad
+ 2W+q^2\le U_1\le 2W+q^2+x^2(q+2)(J-\beta).
+\end{equation}
+The bound for \(U_1\) uses
+\(\sum v_\ell^2\le\sum t_\ell v_\ell=(q+2)(J-\beta)\).
+Strict weighted Cauchy--Schwarz gives the useful refinement
+\[
+ \sum v_\ell^2
+ =\sum t_\ell v_\ell-\frac1{q+2}\sum t_\ell v_\ell^2
+ <(q+2)\beta(1-\beta/J),
+\]
+since the \(v_\ell\) are distinct. Consequently
+\begin{equation}\label{eq:tail-two}
+ q^2<Q<q^2+qT(1-\beta/J),\qquad
+ \frac{J}{1+\sqrt{1-x}}<\beta<J .
+\end{equation}
+To prove the remaining lower bound, set \(a=\sqrt{1-x}\),
+\(F_0=J(1-a)\). Substitution in \eqref{eq:euler-derivatives} gives
+\[
+ D(T-F_0)=(T+F_0+2q-n)(T-F_0)+xR,\quad
+ R=k^2-J^2+\frac{n+2}{1+a}-\frac{5(n+2)}{2a}.
+\]
+The function \(R\) is strictly decreasing in \(x\).
+For
+\[
+ \mu(x)=\exp\left(-\int_{1/2}^x
+ \frac{T(\xi)+F_0(\xi)+2q(\xi)-n}{2\xi}\,d\xi\right)
+\]
+we have \(\partial_x[\mu(T-F_0)]=\mu R/2\).
+At zero, \(\mu\) is asymptotic to a positive constant times \(x^{n/2}\),
+and at one to a positive constant times \((1-x)^2\), since \(T,F_0\)
+are \(O(x)\) at zero and bounded at one. Thus \(\mu(T-F_0)\) vanishes
+at both endpoints. Its derivative has the sign of a strictly decreasing
+function, so it is first positive and then negative. This proves \(T>F_0\)
+and hence \eqref{eq:tail-two}.
+
+\subsection{Positive profiles and the derivative inequality}
+
+Let \(h=DG,\ i=D^2G\), and scale the profiles by
+\[
+ P=r^2 V,\qquad \mathcal Z=rZ,\qquad \mathcal Y=ry .
+\]
+From their definitions,
+\begin{align*}
+ G&=\frac{2}{3(q+2+(n+12)/8)},&
+ P&=U_1-W+1+mG,\\
+ \mathcal Z&=W+1-(2W-m)G+h,&
+ \mathcal L&=\tfrac12(P+\mathcal Z-D\mathcal Z),\\
+ \mathcal Y&=W-1+\mathcal L/\mathcal Z.
+\end{align*}
+In particular,
+\begin{align*}
+ \mathcal L&=1+(U_1-W+m)G+\tfrac12(2W-m+1)h-i/2.
+\end{align*}
+Since \(0<G\le 8/45,\ -2/3<h<0,\ i\le2h\) by differentiation,
+\(P,\mathcal Z>0\). Also
+\[
+ \mathcal Z\mathcal Y=(1-2G)W^2+nWG+U_1G+(2W-n/2)h-i/2>0.
+\]
+Indeed $(1-2G)W^2+2Wh\ge -h^2/(1-2G)$, while
+$-nh/2-i/2\ge 2|h|>h^2/(1-2G)$.
+Multiplication of \(y'/y-V/Z\) by \(r\mathcal Z^2\mathcal Y>0\)
+gives the expression
+\begin{align*}
+ H_1&=\mathcal Z^2(D\mathcal Y-\mathcal Y)-P\mathcal Z\mathcal Y\\
+ &=\mathcal Z^2(U_1-W+1)+\mathcal Z(D\mathcal L-\mathcal L)
+   -\mathcal L D\mathcal Z-P((W-1)\mathcal Z+\mathcal L).
+\end{align*}
+Apply \eqref{eq:euler-derivatives} before making any substitutions
+from the bounds. As a polynomial in \(U_1\), holding \(W,n,q\) fixed,
+\(H_1\) is quadratic with leading coefficient \(2G(G-1)<0\).
+It suffices to check the two endpoints of \eqref{eq:tail-one}.
+
+The first coefficient check is in
+\texttt{buck\_monotone.py}. At each endpoint substitute \(W=q+x\beta\),
+then put
+\[
+ C_0=6(q+2),\qquad
+ \beta=J\frac{C_0+(C_0+n)t}{(C_0+n)(1+t)},\qquad
+ n=2+z,\qquad t,z\ge0.
+\]
+This parametrizes the required interval because \(\beta<J\). Expand
+\[
+ 9(q+2)^2(n+8q+28)^6(C_0+n)^2(1+t)^2 H_1
+\]
+in \(q,z,t\). The two polynomials have multidegree \((11,10,2)\)
+and respectively 214 and 217 nonzero coefficients, all positive.
+In each polynomial the coefficient of \(q^2 z^0 t^0\) is
+\(5182968268800\). As \(q>0\), strict positivity follows.
+
+
+
+For the last inequality we will need the dimensionless multiplier
+\[
+ j=\frac{s}{r(1-sA)}.
+\]
+Recall \(W=1+rA=q+T\) and \(Q=DW-2W\).
+
+\input{moment}
+
+\subsection{The determinant certificate}
+
+We have \(d=2G+jh,\ E=(1+(n-2)G)/(n-1)\) since \(s'=sA-1\).
+The remaining inequality in Proposition~\ref{prop:radial-signs}
+is precisely
+\[
+ \mathcal D(j)=1-\frac{(\mathcal Z-j\mathcal L)^2}
+ {\mathcal Y\mathcal Z}-\frac{(2G+jh)^2}{4E}>0.
+\]
+Indeed \((1-sy)/(1-sA)=1-j\mathcal L/\mathcal Z\).
+By concavity in \(j\), the preceding multiplier estimates reduce the
+proof to three substitutions.
+\[
+ \begin{array}{c|c|l}
+ &j&\text{range}\\ \hline
+ \mathrm{U}& W/(W+Q) & 0<q<\infty\\
+ \mathrm{I}& (n-W)/(n+W+Q) & 0<q\le n/8\\
+ \mathrm{O}& S/(S+Q),\quad S=q+T/3+T^2/(20q) & q>n/8 .
+ \end{array}
+\]
+For the last range \(T/q<J/(q+2)<4\).
+
+We give the full denominator clearing used by
+\texttt{buck\_determinant.py}. Put \(q=2\eta(\eta+2)\),
+so that \(\sqrt{1-x}=1/(1+\eta)\). In view of \eqref{eq:tail-two}
+we may write
+\[
+ A_0=1+\eta+(2+\eta)t,\qquad B_0=(2+\eta)(1+t),
+\]
+\[
+ \beta=J A_0/B_0,\qquad
+ Q=q^2+\frac{v}{1+v}qT(1-\beta/J)
+\]
+with finite \(t,v\ge0\). Define positive common denominators
+\(F=2(q+2)B_0^2(1+v)\), \(M=n+8q+28\), \(H=3M^3\).
+Use hats for the numerators below.
+\begin{align*}
+ \widehat T&=FT=q(n+2)A_0B_0(1+v),&
+ \widehat W&=FW=qF+\widehat T,\\
+ \widehat Q&=FQ=q^2(F+v(n+2)A_0),&
+ \widehat G&=HG=16M^2,\\
+ \widehat h&=Hh=-128q(q+2)M,&
+ \widehat i&=Hi=-256q(q+2)(M+(n+12)q).
+\end{align*}
+In particular
+\begin{align*}
+ Z_0&=FH\mathcal Z=(\widehat W+F)H
+ -(2\widehat W-(n-1)F)\widehat G+F\widehat h,\\
+ L_0&=FH\mathcal L=FH+(\widehat W+\widehat Q+(n-1)F)\widehat G
+ +(2\widehat W-(n-2)F)\widehat h/2-F\widehat i/2,\\
+ R_0&=F^2H\mathcal Y\mathcal Z=(\widehat W-F)Z_0+FL_0,\\
+ E_0&=(n-1)HE=H+(n-2)\widehat G .
+\end{align*}
+For each substitution take \(j=a_0/b_0\), where
+\[
+ \begin{array}{c|cc}
+ & a_0 & b_0 \\ \hline
+ \mathrm{U}&\widehat W&\widehat W+\widehat Q\\
+ \mathrm{I}&nF-\widehat W&nF+\widehat W+\widehat Q\\
+ \mathrm{O}&60q^2 F^2+20qF\widehat T+3\widehat T^2&
+ a_0+60qF\widehat Q .
+ \end{array}
+\]
+Multiplying \(4E\mathcal Y\mathcal Z\,\mathcal D(j)\)
+by \((n-1)F^2 H^3 b_0^2>0\) gives the polynomial
+\[
+ \mathcal P
+ =4E_0\bigl(R_0H b_0^2-(Z_0b_0-L_0a_0)^2\bigr)
+ -(n-1)(2\widehat G b_0+\widehat h a_0)^2 R_0.
+\]
+
+For the final expansion take \(N,z\ge0\), retaining \(t,v\).
+In U set \(n=2+N,\ \eta=z>0\).
+In I with \(0<\eta<1/16\), put \(n=2+N,\ \eta=z/[16(1+z)]\),
+\(z>0\), and multiply by \([16(1+z)]^{42}\).
+In I with \(\eta\ge1/16\), put \(\eta=1/16+z,\ n=16\eta(\eta+2)+N\)
+and multiply by \(16^{44}\). In O put
+\[
+ \eta=z>0,\qquad n=16\eta(\eta+2)\frac{N}{1+N}.
+\]
+This covers $0<n<8q$, including all required values.
+Multiply this last expression for \(\mathcal P\) by \((1+N)^{14}\).
+All the nonzero coefficients are positive, with the following exact
+counts. The last column gives a monomial with positive coefficient
+that is strictly positive throughout the corresponding range.
+\[
+ \begin{array}{c|c|r|c}
+ &\text{multidegree in }(N,z,t,v)&\text{nonzero coefficients}&
+ \text{monomial}\\ \hline
+ \mathrm{U}&(12,42,8,4)&17275&z^3\\
+ \mathrm{I},\ \eta<1/16&(12,42,8,4)&24570&z\\
+ \mathrm{I},\ \eta\ge1/16&(12,44,8,4)&19120&1\\
+ \mathrm{O}&(14,56,12,6)&70798&z^5
+ \end{array}
+\]
+This proves strict positivity in every case and completes the proof
+of Proposition~\ref{prop:radial-signs}.

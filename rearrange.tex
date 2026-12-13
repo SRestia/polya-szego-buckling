@@ -1,0 +1,114 @@
+\section{The nonlinear comparison on sets of prescribed volume}
+
+For this step the variable at which the coefficients are evaluated
+may be chosen independently at every point.  Write
+$B_k=B_k(0)\subset\mathbb R^n$ for the ball of radius $k$.
+
+\begin{proposition}\label{prop:volume-comparison}
+Let $F\in H^1(\mathbb R^n)$ be real-valued with $|\{F\ne0\}|\le |B_k|$.
+With the profiles above, for every measurable
+$\rho:\mathbb R^n\to(0,k)$ one has
+\[
+  \int_{\mathbb R^n}
+   \bigl(B(\rho)|\nabla F|^2-R(\rho) F^2\bigr)\,dx\ge0 .
+\]
+The same conclusion holds for values $\rho=0,k$ wherever the
+coefficients are defined by their finite limits.
+\end{proposition}
+
+\begin{proof}
+We may replace $F$ by $|F|$, since the gradient vanishes almost
+everywhere on the zero set.  For $t\ge0$ set
+\[
+  H(t)=\inf_{0<r<k}\{B(r)t^2-R(r)\}.
+\]
+Indeed, the derivative in $r$ of the expression in braces is
+$B'(r)(t^2-y(r)^2)$.  As $B$ is nonincreasing and $y$ increases
+strictly from zero to infinity, the infimum for $t>0$ is attained at
+$r=y^{-1}(t)$.  At $t=0$ it equals $-R(0)$.  The minimizing formula
+gives
+\[
+ H(y(r))=y(r)L(r)-R(r),\qquad H'(y(r))=2L(r).
+\]
+For the derivative, the difference $H(t_2)-H(t_1)$ for
+$0<t_1<t_2$ lies between
+$B(y^{-1}(t_i))(t_2^2-t_1^2)$, $i=1,2$, by evaluating at
+each minimizer.  This also gives $H'(0+)=0$ by continuity and
+boundedness of $B$.  Thus $H$ is convex and nondecreasing.
+Moreover,
+\[
+ t^2\le H(t)-H(0)\le B(0)t^2,\qquad
+ \lim_{t\to\infty} H(t)/t^2=1,
+\]
+since $1\le B\le B(0)$ and $H'(t)/(2t)\to B(k)=1$.
+
+For $a\ge0$, $\xi\in\mathbb R^n$, define
+\[
+  W(a,\xi)=
+  \begin{cases}
+   a^2 H(|\xi|/a),&a>0,\\
+   |\xi|^2,&a=0 .
+  \end{cases}
+\]
+This is continuous, satisfies $|W(a,\xi)|\le C(a^2+|\xi|^2)$,
+and is convex in $\xi$.  It is bounded above by
+$B(r)|\xi|^2-R(r)a^2$ for every admissible $r$.  Write
+$\mathcal I(v)=\int_{\mathbb R^n} W(v,\nabla v)\,dx$ for $v\ge0$.
+This integral is continuous under strong $H^1$ convergence.
+In fact, from any strongly convergent sequence one can extract a
+subsequence with summable $L^2$ errors in both the functions and
+their gradients, giving pointwise convergence almost everywhere
+and a common $L^2$ majorant for these quantities.  The assertion
+then follows from dominated convergence and the subsequence criterion.
+
+We claim that the Schwarz rearrangement $F^*$ satisfies
+$\mathcal I(F^*)\le\mathcal I(F)$.  By the approximation theorem
+of Van Schaftingen \cite{VS}, iterated polarizations $F_j$
+of $F$ converge strongly to $F^*$ in $L^2(\mathbb R^n)$.
+Each polarization preserves both the Dirichlet integral and
+$\mathcal I$, since at reflected pairs it just sorts the values
+and exchanges the corresponding gradient lengths.  This follows
+from the Sobolev rules for maxima and minima, including locality
+on the set of ties.  Hence along a subsequence $F_j\rightharpoonup
+F^*$ in $H^1$.  To justify lower semicontinuity directly, put
+$\eta=\nabla F^*$.  Convexity gives
+\[
+ \mathcal I(F_j)\ge
+ \int_{\mathbb R^n} \left(
+ W(F_j,\eta)+
+ \partial_\xi W(F_j,\eta)\cdot(\nabla F_j-\eta)\right)\,dx .
+\]
+Here for $a>0$ and $\xi\ne0$ the derivative is
+$2B(y^{-1}(|\xi|/a))\xi$.  It extends continuously by $2\xi$
+at $a=0$ and by zero at $\xi=0$, with norm at most $2B(0)|\xi|$.
+On a further subsequence, $F_j$ converges pointwise almost everywhere
+with an $L^2$ majorant as above.  The first term converges in $L^1$,
+and the derivative converges strongly in $L^2$ by dominated
+convergence.  Weak convergence of the gradients proves the claim.
+
+It remains to bound $\mathcal I$ on the ball.  For a real
+$v\in C_c^\infty(B_k)$ use the supporting line to $H$ at
+$y(r)$, now with $r=|x|$ and $e_r=x/r$.  Almost everywhere,
+\begin{align*}
+ W(|v|,\nabla |v|)
+ &\ge -(R(r)+y(r)L(r))v^2+2L(r)|v|\,|\nabla v|\\
+ &\ge -(R(r)+y(r)L(r))v^2-L(r)e_r\cdot\nabla(v^2)\\
+ &=-\operatorname{div}\bigl(L(r)e_r v^2\bigr).
+\end{align*}
+The last equality uses $L'+mL/r=R+yL$.  Integration on annuli
+gives $\mathcal I(|v|)\ge0$, since $v$ vanishes near $r=k$ and
+the inner flux is $O(r^{n-1}L(r))\to0$ at the origin.
+The conclusion extends to all nonnegative $v\in H_0^1(B_k)$
+by density and the strong continuity established above, using
+$W(|v|,\nabla|v|)=W(|v|,\nabla v)$ almost everywhere.
+In particular it applies to $F^*$, which vanishes almost everywhere
+outside $B_k$ by the measure hypothesis and belongs to $H_0^1(B_k)$.
+For the latter assertion one can first contract its support by
+dilation and then mollify inside $B_k$.  Finally
+\[
+ \int_{\mathbb R^n}
+ \bigl(B(\rho)|\nabla F|^2-R(\rho)F^2\bigr)\,dx
+ \ge\mathcal I(F)\ge\mathcal I(F^*)\ge0 ,
+\]
+as desired.
+\end{proof}
