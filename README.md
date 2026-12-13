@@ -1,6 +1,8 @@
 # The first clamped buckling load in every dimension
 
-[Manuscript v3](paper.pdf) · [Theorem 6.1 and proof](rigidity.tex) · [LaTeX source](paper.tex) · [Verification notes](CHECKS.md) · [Version 2 on Zenodo](https://doi.org/10.5281/zenodo.25163131)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166494.svg)](https://doi.org/10.5281/zenodo.25166494)
+
+[Manuscript v3](paper.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25166494) · [all versions](https://doi.org/10.5281/zenodo.25163130) · [Theorem 6.1 and proof](rigidity.tex) · [LaTeX source](paper.tex) · [Verification notes](CHECKS.md)
 
 **Version 3 · 14 December 2026.** This computer-assisted preprint proposes the sharp volume comparison and the equality classification for the first clamped buckling load in all integer dimensions $n\ge2$. The test space is $H^2_0(\Omega)$ defined by smooth compactly supported approximation. The domain may be any open set of finite positive volume. We impose no sign condition on the minimizing mode.
 
