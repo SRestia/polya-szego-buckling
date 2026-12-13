@@ -1,0 +1,281 @@
+\section{Equality and the first eigenspace}\label{sec:rigidity}
+
+Dai, Sun and Zhang \cite[Corollary~1.2 and Section~5.3]{DSZ}
+give the equality classification for $2\le n\le47$. We give a
+single proof for $n\ge2$, extending the classification to $n\ge48$.
+Their Section~5.3 already explains removability of capacity-zero
+holes in all dimensions and invokes the known simplicity of the
+first buckling mode on a ball. We derive simplicity here as part
+of the equality argument. We adapt the local argument and the capacity proof from the
+clamped plate manuscript \cite[Section~6]{Plate}. Here the
+buckling quotient requires compactness for gradients, and the
+strict determinant in Proposition~\ref{prop:radial-signs} controls
+two coupled Hessian entries. No equality theorem for rearrangements
+is needed.
+
+For a compact set $K$ put
+\[
+ \operatorname{Cap}_{2,2}(K)=
+ \inf\left\{\|\phi\|_{H^2(\mathbb R^n)}^2:
+ \phi\in C_c^\infty(\mathbb R^n;\mathbb R),\
+ \phi\ge1\ \text{on a neighborhood of }K\right\}.
+\]
+Take the supremum over compact subsets for open sets, and the
+infimum over open supersets for general sets. Equivalent Sobolev
+norms give the same null sets. The definitions agree on compact
+sets since a single admissible test works on every compact subset
+of a neighborhood where it is at least one. The null-set condition is invariant
+under translations and fixed positive dilations.
+
+\begin{theorem}\label{thm:rigidity}
+Under the hypotheses of Theorem~\ref{main}, the following are equivalent.
+\begin{enumerate}
+\item For the equal-volume ball $\Omega^*$, $\Lambda_1(\Omega)=\Lambda_1(\Omega^*)$.
+\item There is an open ball $B$ of volume $|\Omega|$ such that
+$\Omega\subset B$ and $H^2_0(\Omega)=H^2_0(B)$ under zero extension.
+\item $\Omega=B\setminus E$ for an open ball $B$ and a relatively
+closed set $E\subset B$ with $\operatorname{Cap}_{2,2}(E)=0$.
+\end{enumerate}
+In this case the ball is unique. Writing $B=B_R(x_0)$, the first
+eigenspace on $\Omega$ is spanned by $u(k|x-x_0|/R)$ restricted to
+$\Omega$, with $u$ as in Section~\ref{sec:profiles}.
+In particular, for locally Lipschitz domains equality holds precisely
+for balls.
+\end{theorem}
+
+\subsection{Recovering the ball from a single regular patch}
+Assume equality and rescale to $|\Omega|=|B_k|$, so the infimum
+is one. The set $\Omega$ is connected. Indeed a separation into two
+nonempty open sets would give two strictly smaller volumes. Each
+smooth compactly supported test splits into tests on those sets
+(their relative boundaries in $\Omega$ are empty). Applying
+Theorem~\ref{main} on each gives a lower bound for the quotient
+by the smaller of two constants strictly greater than one.
+
+\paragraph{Compactness for the denominator.}
+Choose a real minimizing sequence $U_j$ with $\|\nabla U_j\|_2=1$,
+extended by zero. It is bounded in $H^2(\mathbb R^n)$. Indeed the
+Hessian norms equal the Laplacian norms, and the low frequencies
+are controlled by the volume. With the unitary Fourier transform,
+\[
+ \|U_j\|_2^2 \le
+ (2\pi)^{-n}|B_\epsilon|\,|\Omega|\,\|U_j\|_2^2+
+ \epsilon^{-2}\|\nabla U_j\|_2^2
+\]
+by splitting at frequency $\epsilon$ and bounding $\|U_j\|_1$
+by $|\Omega|^{1/2}\|U_j\|_2$. Fix $\epsilon$ small enough to absorb
+the first term. Choose a finite $q>2$ such that
+$H^1(\mathbb R^n)$ embeds into $L^q(\mathbb R^n)$.
+The gradients vanish almost everywhere off $\Omega$ by zero
+extension and approximation. Hence
+\[
+ \int_{\mathbb R^n\setminus B_M}|\nabla U_j|^2
+ \le |\Omega\setminus B_M|^{1-2/q}\|\nabla U_j\|_q^2
+ \longrightarrow 0\qquad(M\to\infty)
+\]
+uniformly in $j$. Local Rellich compactness on ambient balls and
+a diagonal extraction now give strong $L^2$ convergence of the
+gradients along a weakly $H^2$ convergent subsequence. The weak
+limit belongs to the closed subspace $H^2_0(\Omega)$, preserves the
+normalization and minimizes by lower semicontinuity.
+
+Every real minimizer $U$ satisfies $\Delta^2U=-\Delta U$ in
+distributions on $\Omega$ by variation. Thus $U+\Delta U$ is
+harmonic there, and $e^t\Delta U$ is harmonic on
+$\Omega\times\mathbb R$. Both have analytic representatives by
+Weyl's lemma and harmonic analyticity. Pairing the second identity
+with a spatial test function gives continuous functions of $t$,
+so evaluation at $t=0$ recovers $\Delta U$. Thus $U$ is real analytic
+in $\Omega$.
+
+\paragraph{The strict local remainder.}
+Take any real minimizer $U$ with $\|\nabla U\|_2=1$.
+There is a ball $D\Subset\Omega$ with $P=|\nabla U|>0$ and
+$U>0$ on its closure, after changing the sign if necessary.
+Indeed the nonempty open set where the gradient is nonzero
+contains points of nonzero value. On $D$ evaluate the profiles at
+$\rho=s^{-1}(U/P)\in(0,k)$. In the frame of Section~\ref{sec:local}
+put $\alpha=\xi-AP$ and $\beta=\tau-mCP$.
+Completing the remaining square in \eqref{eq:calibration-local}
+gives the local defect
+\begin{equation}\label{eq:strict-loss}
+ \mathcal D_U=
+ E\left(\beta+\frac{d}{2E}\alpha\right)^2+
+ \left(a-\frac{d^2}{4E}\right)\alpha^2+
+ (1+a-d)|\zeta|^2+(1-G)|T_0|^2 .
+\end{equation}
+Here $a=1-Bg^2$. By \eqref{eq:local-g} and
+Proposition~\ref{prop:radial-signs},
+\[
+ a-\frac{d^2}{4E}
+ =1-\frac{Z}{y}\left(\frac{1-sy}{1-sA}\right)^2
+       -\frac{d^2}{4E}>0 .
+\]
+Also $E>0$, $1+a-d\ge1/3$ and $1-G\ge2/3$ by
+Section~\ref{sec:local}. Strictness is needed only in the open
+interval. For $n=2$ the traceless block $T_0$ is identically zero
+and the trace still determines $T$.
+
+For any real $V\in C_c^\infty(\Omega)$ agreeing with $U$ near
+$\overline D$, the integrated calibration, retaining the defect, gives
+\begin{align*}
+ \int_\Omega\big((\Delta V)^2-|\nabla V|^2\big)
+ &=\int_\Omega\mathcal D_V+
+   \int_\Omega\big(B|\nabla F_V|^2-RF_V^2\big)\\
+ &\ge\int_D\mathcal D_U\ge0 .
+\end{align*}
+Indeed the two divergence integrals vanish, $\mathcal D_V\ge0$
+almost everywhere, and Proposition~\ref{prop:volume-comparison}
+applies to the transform $F_V$ with its assigned parameter.
+Fix $\chi\in C_c^\infty(\Omega)$ equal to one near $\overline D$,
+and let $W_j\in C_c^\infty(\Omega)$ tend to $U$ in $H^2$.
+The tests $V_j=\chi U+(1-\chi)W_j$ are smooth, have the required
+agreement and converge to $U$ in $H^2$. Their total defects tend to
+zero, while the lower bound on $D$ stays fixed. By continuity in
+local frames all squares in \eqref{eq:strict-loss} vanish on $D$.
+In particular $\xi=AP$, $\zeta=0$ and $T=CP I_m$.
+
+\paragraph{The center.}
+On $D$ put $e=\nabla U/P$, and
+$\Pi=I-e\otimes e$. The vanishing squares say exactly that
+\[
+ D^2U=P\big(A(\rho)e\otimes e-\Pi/\rho\big).
+\]
+It follows that $\nabla P=PA(\rho)e$ and $De=\Pi D^2U/P=-\Pi/\rho$.
+Since $s'=sA-1<0$,
+\[
+ s'(\rho)\nabla\rho=\nabla(U/P)=(1-s(\rho)A(\rho))e,
+ \qquad \nabla\rho=-e .
+\]
+Consequently $D(x+\rho e)=I-e\otimes e-\Pi=0$, so
+$x+\rho e=x_0$ is constant on $D$ and $\rho=|x-x_0|$.
+Now $\nabla\log U=e/s(\rho)=\nabla\log u(\rho)$, whence
+$U=\lambda\,u(|x-x_0|)$ on $D$ for some $\lambda\ne0$.
+
+\paragraph{Filling the ball.}
+The Bessel series in Section~\ref{sec:profiles} define
+$w(x)=u(|x-x_0|)$ as an entire power series in $|x-x_0|^2$, with no
+cutoff at $k$. Analytic continuation on the connected open set
+$\Omega$ yields $U=\lambda w$ throughout $\Omega$. Put $B=B_k(x_0)$.
+We have $D\subset B$ and $w>0$ in $B$ since $u(k)=0$ and $-u'=p>0$ on $(0,k)$. For the zero extension of $U$,
+\[
+ \frac{U}{\lambda w}=\mathbf 1_{\Omega}\quad\text{a.e. in }B,\qquad
+ \frac{U}{\lambda w}\in H^1_{\rm loc}(B).
+\]
+A Sobolev function $h$ taking values in $\{0,1\}$ has zero weak
+gradient, since $h^2=h$ gives $(2h-1)\nabla h=0$ and $|2h-1|=1$. Thus this quotient is constant
+on $B$, necessarily one since it equals one on $D$. We obtain
+$|B\setminus\Omega|=0$. Equal volumes imply $|\Omega\setminus B|=0$,
+and openness gives $\Omega\subset B$ since every neighborhood of
+a point outside the open ball meets its exterior in positive measure.
+Balls agreeing almost everywhere coincide. Hence every real minimizer
+gives the same ball and is proportional to its profile. The real and
+imaginary parts of a complex minimizer, if nonzero, separately minimize
+by the comparison inequality. This proves the eigenspace assertion.
+
+For any $\psi\in C_c^\infty(B)$
+the multiplier $\psi/(\lambda w)$ extends smoothly by zero off $B$.
+Multiplying $W_j\to U$ by it gives tests in $C_c^\infty(\Omega)$
+converging to $\psi$ in $H^2$. This proves (2), since $\Omega\subset B$ gives the
+other inclusion. Conversely (2) immediately gives (1). If $\Omega$ has locally Lipschitz boundary,
+a missing point inside $B$ would lie on $\partial\Omega$ and an
+exterior cone there would contradict $|B\setminus\Omega|=0$.
+
+\subsection{Exactly which holes are removable?}
+We prove the equivalence of (2) and (3) without a boundary regularity
+or trace theorem. Write $\operatorname{Cap}=\operatorname{Cap}_{2,2}$.
+For the proof we use the equivalent norm
+\[
+ \|v\|_X^2=\|(1-\Delta)v\|_2^2
+ =\|v\|_2^2+2\|\nabla v\|_2^2+\|D^2v\|_2^2 .
+\]
+
+\paragraph{Exact cutoffs.}
+If $\operatorname{Cap}(K)=0$ for a compact set $K$, there exist
+$\eta\in C_c^\infty(\mathbb R^n)$ with $0\le\eta\le1$, identically
+one near $K$, of arbitrarily small $H^2$ norm. We justify the
+second derivative estimate needed for this truncation.
+Take an admissible $\phi$ of small $X$ norm and put $h=(1-\Delta)\phi$.
+For nonempty $K$ we have $h\ne0$. Choose $F\in C_c^\infty$ with $F\ge|h|$ and
+$\|F\|_2\le2\|h\|_2$, by multiplying $\sqrt{h^2+\epsilon^2}$ by
+a nonnegative smooth cutoff equal to one on the support of $h$ and
+taking $\epsilon$ small. The case of empty $K$ is trivial.
+Let $v=(1-\Delta)^{-1}F$, a Schwartz function by the Fourier multiplier
+formula. Then $\|v\|_X\le2\|\phi\|_X$ and $v\ge|\phi|$, since
+$v\pm\phi$ decay at infinity and $(1-\Delta)(v\pm\phi)\ge0$ excludes
+a negative minimum.
+
+Integrating the divergence of $|\nabla v|^2\nabla v/(1+v)$ gives
+\[
+ J:=\int\frac{|\nabla v|^4}{(1+v)^2}
+ =\int\frac{2D^2v[\nabla v,\nabla v]+|\nabla v|^2\Delta v}{1+v}
+ \le (2+\sqrt n)\|D^2v\|_2 J^{1/2}.
+\]
+Fix a smooth $\theta$ with values in $[0,1]$, zero on $(-\infty,1/2]$
+and one on $[1,\infty)$. Then $\eta=\theta(v)$ has compact support
+and is one near $K$. The value and gradient have $L^2$ norms bounded
+by $C\|v\|_{H^1}$. In the Hessian, $\theta''(v)$ is supported where
+$1+v\le2$, so
+\[
+ \|D^2\eta\|_2\le C(\|D^2v\|_2+J^{1/2})\le C_n\|v\|_X .
+\]
+This proves the cutoff assertion.
+
+\paragraph{From compact sets to a relatively closed hole.}
+Suppose (2) holds and let $E=B\setminus\Omega$. For each compact
+$K\subset E$ choose $\psi\in C_c^\infty(B)$ equal to one near $K$.
+Approximate $\psi$ in $H^2$ by $\psi_j\in C_c^\infty(\Omega)$.
+The differences $\psi-\psi_j$ equal one near $K$, hence
+$\operatorname{Cap}(K)=0$. Write $E=\bigcup_{j\ge1}K_j$ using a
+compact exhaustion of $B$ intersected with $E$. For any $\epsilon>0$
+take the nonnegative cutoffs above equal to one on open neighborhoods
+$O_j$ of $K_j$, with $H^2$ norms less than $\epsilon 2^{-j}$.
+Every compact subset of $\bigcup_j O_j$ is covered by finitely many
+of these neighborhoods. The corresponding finite sum is admissible
+there with norm at most $\epsilon$. The definition now gives
+$\operatorname{Cap}(E)=0$.
+
+Conversely, in (3) we have $|E|=0$ by the $L^2$ term in the capacity
+and inner regularity of Lebesgue measure. For $\psi\in C_c^\infty(B)$
+the set $K=E\cap\operatorname{supp}\psi$ is compact and has capacity
+zero. Using exact cutoffs $\eta_j$ for $K$ tending to zero in $H^2$,
+the functions $\psi(1-\eta_j)$ belong to $C_c^\infty(\Omega)$ and
+converge to $\psi$ in $H^2$. The reverse space inclusion follows
+from $\Omega\subset B$. This proves (2) and completes the proof of
+Theorem~\ref{thm:rigidity}.\hfill$\square$
+
+\paragraph{Comparison with Bessel capacity.}
+For clarity, the null sets just used agree, for relatively closed
+holes in balls, with those for $C_{2,2}$ in \cite[Section~5.3]{DSZ}.
+In that convention the infimum is over $\|h\|_2^2$ for nonnegative
+$h\in L^2$ with $\mathcal G*h\ge1$ pointwise on the set.
+Here $\mathcal G$ is the positive kernel of $(1-\Delta)^{-1}$,
+given by integrating the heat kernel against $e^{-t}\,dt$ on
+$(0,\infty)$. Indeed the Fourier multiplier of this integral is
+$(1+|\xi|^2)^{-1}$. For a compact $K$ and a smooth test $\phi$
+in our definition, $h=|(1-\Delta)\phi|$ works since
+$\mathcal G*h\ge|\phi|$ pointwise. For the exhaustion $K_j$
+above one can sum such nonnegative $h_j$ with norms less than
+$\epsilon 2^{-j}$, giving a single admissible density for $E$.
+
+Conversely, if $C_{2,2}(E)=0$, choose an admissible density $h$
+of arbitrarily small norm. The potential $v=2\mathcal G*h$ is
+lower semicontinuous by the heat kernel formula and Fatou's lemma,
+allowing infinite values. It exceeds one on an open set containing
+$E$ and represents an $H^2$ function with $\|v\|_X=2\|h\|_2$.
+For any compact $K\subset E$, mollify with a nonnegative smooth
+compactly supported approximate identity at sufficiently small
+scale, then multiply by a fixed cutoff equal to one near $K$.
+The result is at least one near $K$ and has $H^2$ norm bounded by
+$C_K\|h\|_2$. Thus $\operatorname{Cap}(K)=0$, and the exhaustion
+argument gives $\operatorname{Cap}(E)=0$.
+
+\paragraph{A point defect.}
+For $n\le3$ point evaluation is bounded on $H^2$ by Sobolev embedding,
+so no nonempty hole is allowed. For $n\ge4$ a single point can be
+deleted. Indeed take a smooth cutoff equal to one on $B_1$ and zero
+outside $B_2$. At scale $3^{-j}$ its squared derivative norms of
+orders $d=0,1,2$ scale by $3^{(2d-n)j}$. For $n>4$ they all tend to
+zero. For $n=4$ average the first $N$ such cutoffs. Each average
+equals one near zero, its $H^1$ norm tends to zero, and the Hessians
+have disjoint supports, giving squared Hessian norm $O(1/N)$.

@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{6.24in}
 \setlength{\textheight}{8.75in}
 \setlength{\oddsidemargin}{0.13in}
@@ -11,14 +12,31 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \title{The first clamped buckling load in every dimension\\[4pt]
 \large A nonlinear rearrangement proof of the P\'olya--Szeg\H{o} inequality}
-\author{AI-generated research manuscript}
-\date{13 December 2026 \quad$\cdot$\quad Revised preprint (v2)}
+\author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI)}
+\date{14 December 2026 \quad$\cdot$\quad Preprint, version 3}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a proof that a ball minimizes the first clamped buckling load among open sets of prescribed volume in $\mathbb R^n$, $n\ge2$.
-We choose a rational Hessian correction first, then reconstruct a scalar energy whose radial ground state realizes equality in the calibration. Convexity in the gradient and concavity in its squared length allow this energy to be bounded from opposite sides by rearrangement and a local quadratic form. The sign checks reduce to six finite polynomial expansions. Reproduction scripts accompany the proof.
+We give a computer-assisted proof that a ball minimizes the first clamped buckling load among open sets of prescribed volume in $\mathbb R^n$, $n\ge2$.
+We characterize equality on arbitrary open sets. The minimizers
+are balls with at most a relatively closed set of zero $H^2$ capacity
+removed, and the first eigenspace on each such set is one-dimensional.
+We choose a rational Hessian correction first, then reconstruct a scalar energy whose radial ground state realizes equality in the calibration. Convexity in the gradient and concavity in its squared length allow this energy to be bounded from opposite sides by rearrangement and a local quadratic form. The sign checks reduce to six finite polynomial expansions. The strict determinant also fixes the center of an equality case
+from the Hessian of a first mode on a single regular patch.
 \end{abstract}
+\begin{quote}\small
+\textbf{Verification status.} The
+\href{https://doi.org/10.5281/zenodo.25163131}{version~2 comparison}
+incorporates the correction $M_2/J\le(n+10)/18$ to the original
+Jensen estimate. AI reviews of that revision included a replay
+of the exact certificates. Version~3 adds the rigidity proof in
+Section~\ref{sec:rigidity}, using those same certificates. The
+new argument has undergone separate internal AI checks. This
+preprint has not been peer reviewed or formally verified.
+The \href{https://github.com/SRestia/polya-szego-buckling}{repository}
+contains the scripts and verification notes.
+\end{quote}
+
 \section{Statement and strategy}
 Write $j_{\nu,i}$ for the $i$th positive zero of $J_\nu$ and $\omega_n$ for the volume of the Euclidean unit ball. Let $H^2_0(\Omega)$ denote the closure of $C_c^\infty(\Omega)$ in $H^2$, with zero extension understood.
 \begin{theorem}\label{main}
@@ -29,14 +47,18 @@ If $n\ge 2$ and $\Omega\subset\mathbb R^n$ is open with $0<|\Omega|<\infty$, the
  \frac{\int_\Omega |\Delta U|^2}{\int_\Omega|\nabla U|^2}
  \ \ge\ j_{n/2,1}^2\left(\frac{\omega_n}{|\Omega|}\right)^{2/n}.
 \]
-The bound is attained on balls.
+The bound is attained on balls. Theorem~\ref{thm:rigidity}
+characterizes all equality cases.
 \end{theorem}
 The problem goes back to P\'olya and Szeg\H{o} \cite{PS}.
 We build on the radial transformation, the divergence corrections and the full Hessian decomposition of Dai, Sun and Zhang \cite{DSZ}, who describe earlier planar work by Tang and Zhang and prove the inequality in dimensions $2$ through $47$. Their comparison with the first Dirichlet eigenvalue on the same set leads to a determinant whose boundary coefficient changes sign in dimension $48$ \cite[Proposition 5.9]{DSZ}.
 
-Here the volume constraint enters through a scalar energy $F^2 H(|\nabla F|/F)$ that admits rearrangement and a quadratic upper support. We design it by solving backwards from the correction in the Hessian identity. The shift $n+12$ in \eqref{choice} gives a single argument for all dimensions, independent of prior dimensional ranges of the buckling inequality. We make no claim about a same-domain Dirichlet comparison or rigidity.
+Here the volume constraint enters through a scalar energy $F^2 H(|\nabla F|/F)$ that admits rearrangement and a quadratic upper support. We design it by solving backwards from the correction in the Hessian identity. The shift $n+12$ in \eqref{choice} gives a single argument for all dimensions, independent of prior dimensional ranges of the buckling inequality. The equality argument uses the local remainder directly, with no
+same-domain Dirichlet comparison. The prior classification in
+dimensions $2$ through $47$ is due to Dai, Sun and Zhang
+\cite[Corollary~1.2]{DSZ}.
 
-\section{Recovering the scalar energy}
+\section{Recovering the scalar energy}\label{sec:profiles}
 Set $m=n-1$, $\nu=n/2-1$, $k=j_{\nu+1,1}$ and normalize the volume to that of the centered ball $B_k$ of radius $k$. For $0<r<k$ put
 \[
  X(r)=2^\nu\Gamma(\nu+1)r^{-\nu}J_\nu(r),\quad
@@ -92,9 +114,26 @@ Take $|\Omega|=|B_k|$. By \eqref{eq:local-g} and \eqref{conditions} the hypothes
 On $B_k$ the radial function $u$ is smooth up to the boundary, with $u(k)=u'(k)=0$, and belongs to $H^2_0(B_k)$. Indeed, cutting off in a layer of thickness $\epsilon$ gives convergence in $H^2$ because $u=O(\epsilon^2)$ and $|\nabla u|=O(\epsilon)$ in that layer. Since $\Delta u=-X$, we have $\Delta^2u=-\Delta u$. Testing by $u$ shows equality. The quotient scales under dilation by a factor $\lambda$ as $\lambda^{-2}$. Taking $\lambda=k(\omega_n/|\Omega|)^{1/n}$ now gives the result for any volume.
 \end{proof}
 \input{signs}
-\begin{thebibliography}{9}
+\input{rigidity}
+\section*{Contributions and scope}
+Shuo Zhang selected the problem, directed the research and set
+the acceptance standards. GPT (OpenAI) developed the approach,
+wrote the manuscript and the certificate scripts, corrected the
+Jensen estimate in version~2 and prepared the equality argument
+in version~3. Claude (Anthropic, Opus 5.5) screened the problem,
+reviewed the earlier comparison, identified the initial Jensen
+error, reviewed the correction, reran the scripts and prepared the
+version~2 release. The Claude reviews covered the inequality.
+The new equality argument was checked internally by GPT.
+The extension of the volume result and its equality classification
+to $n\ge48$ is the contribution claimed here. We include the lower
+dimensions in the proof for uniformity.
+\begin{thebibliography}{9}\raggedright
+\bibitem{Plate} S. Zhang (with Claude and GPT),
+\emph{A nonlinear energy for Rayleigh's clamped plate problem},
+\href{https://github.com/SRestia/rayleigh-clamped-plate/blob/df6e5d9e6c1b8b55efbe6603c4a04942c99c1990/rayleigh.pdf}{version~2, Section~6}, 2026.
 \bibitem{PS} G. P\'olya and G. Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
-\bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Proof of the P\'olya--Szeg\H{o} conjecture up to dimension 47}, arXiv:2611.15243v2, 2026.
+\bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Proof of the P\'olya--Szeg\H{o} conjecture up to dimension 47}, \href{https://arxiv.org/abs/2611.15243v2}{arXiv:2611.15243v2}, 2026.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 10, in particular Sections 10.2, 10.6 and 10.21.
 \bibitem{VS} J. Van Schaftingen, \emph{Explicit approximation of the symmetric rearrangement by polarizations}, arXiv:0902.0637.
 \end{thebibliography}

@@ -1,6 +1,14 @@
 # Verification notes
 
-The statement under review is Theorem 1.1 in [paper.pdf](paper.pdf). The target is the sharp volume comparison in every integer dimension starting at 2, with test space given by closure of compactly supported smooth functions. A sign assumption on the first mode would change that target.
+[Theorem 1.1](paper.pdf) is the sharp volume comparison on the closure of smooth compactly supported tests in every dimension starting at 2. [Theorem 6.1](rigidity.tex) gives its equality cases and first eigenspace. Both allow sign-changing tests.
+
+## Version 3 checks
+
+The decisive strict inequality is the last one in Proposition 5.1. Although Proposition 3.2 uses a weak determinant bound, the stronger result $a-d^2/(4E)>0$ holds on the full open radial interval. It forces both scalar Hessian errors to vanish in (9). The mixed column and traceless block have coefficients at least $1/3$ and $2/3$ respectively. No strict inequality at the clamped endpoint is required.
+
+The [internal review of Section 6](review/rigidity.md) covers compactness for the gradient norm, localization of the defect, recovery of the center, and the passage from agreement in measure to equality of clamped spaces. The [determinant review](review/determinant.md) checks the interface with the original sign proof. The [capacity review](review/capacity.md) compares the two definitions of a removable hole. The new review is AI-assisted and separate from the earlier Claude reviews of the inequality. Neither human refereeing nor formal verification is claimed.
+
+The five original computations were repeated with assertions enabled and the same output as [REPLAY.txt](REPLAY.txt). The supplementary [verify_rigidity.py](verify_rigidity.py) checks the quadratic terms and the projection identities by exact symbolic algebra, rederives the cleared determinant expressions, and tests a different split at fixed dimensions 2, 3, 4, 47 and 48. It uses the existing FLINT implementation for comparison and homogenization. Run it from the repository root with `python -B verify_rigidity.py` and compare against [RIGIDITY-REPLAY.txt](RIGIDITY-REPLAY.txt). These computations do not establish compactness, continuation or the capacity arguments.
 
 ## Correction to the first version
 
@@ -44,7 +52,7 @@ See [REPLAY.txt](REPLAY.txt) for the independent-directory run of all scripts.
 
 The variable order is $(q,z,t)$ for monotonicity and $(N,z,t,v)$ for the determinant. The symbol `y` in the determinant code represents the auxiliary parameter $\eta$ before the final substitution and $z$ afterwards. The split $q=n/8$ belongs to I. Only the parameter substitutions use enlarged ranges.
 
-## Scope of review
+## Scope of the earlier comparison review
 
 Independent AI review passes examined the statement, the signs of the radial derivatives, completion of squares, the nonlinear comparison and the parameter coverage. In an early draft one denominator clearing treated a numerator of $\mathcal Y\mathcal Z$ as if it represented $\mathcal Y$. That computation was discarded. The included code stores the product as `YZ` and the proof gives the positive factor used to clear the denominator.
 
