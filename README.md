@@ -1,8 +1,8 @@
 # The first clamped buckling load in every dimension
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166494.svg)](https://doi.org/10.5281/zenodo.25166494)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223647.svg)](https://doi.org/10.5281/zenodo.25223647)
 
-[Manuscript v3](paper.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25166494) · [all versions](https://doi.org/10.5281/zenodo.25163130) · [Theorem 6.1 and proof](rigidity.tex) · [LaTeX source](paper.tex) · [Verification notes](CHECKS.md)
+[Manuscript v4](paper.pdf) · [Zenodo v4](https://doi.org/10.5281/zenodo.25223647) · [Zenodo v3](https://doi.org/10.5281/zenodo.25166494) · [all versions](https://doi.org/10.5281/zenodo.25163130) · [Theorem 6.1 and proof](rigidity.tex) · [LaTeX source](paper.tex) · [Verification notes](CHECKS.md)
 
 > **Priority.** Dai, Sun and Zhang proved the inequality for all n ≥ 48, with equality, in [arXiv:2612.19973](https://arxiv.org/abs/2612.19973) (submitted 12 December 2026). With their [earlier paper](https://arxiv.org/abs/2611.15243) this settles the conjecture in every dimension. Our proof was found independently and released one day later, before their preprint was public. It is an **independent rediscovery**; we claim no priority. The two proofs use closely related nonlinear energies.
 
