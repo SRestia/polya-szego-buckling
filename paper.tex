@@ -13,7 +13,7 @@
 \title{The first clamped buckling load in every dimension\\[4pt]
 \large A nonlinear rearrangement proof of the P\'olya--Szeg\H{o} inequality}
 \author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI)}
-\date{14 December 2026 \quad$\cdot$\quad Preprint, version 3}
+\date{15 December 2026 \quad$\cdot$\quad Preprint, version 4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -24,6 +24,16 @@ removed, and the first eigenspace on each such set is one-dimensional.
 We choose a rational Hessian correction first, then reconstruct a scalar energy whose radial ground state realizes equality in the calibration. Convexity in the gradient and concavity in its squared length allow this energy to be bounded from opposite sides by rearrangement and a local quadratic form. The sign checks reduce to six finite polynomial expansions. The strict determinant also fixes the center of an equality case
 from the Hessian of a first mode on a single regular patch.
 \end{abstract}
+\begin{quote}\small
+\textbf{Priority.} Dai, Sun and Zhang proved the inequality for all
+$n\ge48$, with the same equality classification, in \cite{DSZ48},
+submitted to arXiv on 12 December 2026. Together with their earlier
+paper \cite{DSZ} this settles the conjecture in every dimension.
+Our proof was found independently and released on Zenodo on
+13 December 2026 (UTC), before their preprint was public. It is an
+independent rediscovery; we claim no priority. The two proofs use
+closely related nonlinear energies.
+\end{quote}
 \begin{quote}\small
 \textbf{Verification status.} The
 \href{https://doi.org/10.5281/zenodo.25163131}{version~2 comparison}
@@ -58,7 +68,9 @@ We build on the radial transformation, the divergence corrections and the full H
 Here the volume constraint enters through a scalar energy $F^2 H(|\nabla F|/F)$ that admits rearrangement and a quadratic upper support. We design it by solving backwards from the correction in the Hessian identity. The shift $n+12$ in \eqref{choice} gives a single argument for all dimensions, independent of prior dimensional ranges of the buckling inequality. The equality argument uses the local remainder directly, with no
 same-domain Dirichlet comparison. The prior classification in
 dimensions $2$ through $47$ is due to Dai, Sun and Zhang
-\cite[Corollary~1.2]{DSZ}.
+\cite[Corollary~1.2]{DSZ}. Dimensions $n\ge48$, including equality,
+were settled first by Dai, Sun and Zhang \cite{DSZ48}, independently and
+about a day before this work was released, with a closely related energy.
 
 \section{Recovering the scalar energy}\label{sec:profiles}
 Set $m=n-1$, $\nu=n/2-1$, $k=j_{\nu+1,1}$ and normalize the volume to that of the centered ball $B_k$ of radius $k$. For $0<r<k$ put
@@ -128,14 +140,16 @@ error, reviewed the correction, reran the scripts and prepared the
 version~2 release. The Claude reviews covered the inequality.
 The new equality argument was checked internally by GPT and reviewed independently by Claude.
 The extension of the volume result and its equality classification
-to $n\ge48$ is the contribution claimed here. We include the lower
-dimensions in the proof for uniformity.
+to $n\ge48$ was first proved by Dai, Sun and Zhang \cite{DSZ48};
+this manuscript is an independent rediscovery and claims no priority.
+We include the lower dimensions in the proof for uniformity.
 \begin{thebibliography}{9}\raggedright
 \bibitem{Plate} S. Zhang (with Claude and GPT),
 \emph{A nonlinear energy for Rayleigh's clamped plate problem},
 \href{https://github.com/SRestia/rayleigh-clamped-plate/blob/df6e5d9e6c1b8b55efbe6603c4a04942c99c1990/rayleigh.pdf}{version~2, Section~6}, 2026.
 \bibitem{PS} G. P\'olya and G. Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
 \bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Proof of the P\'olya--Szeg\H{o} conjecture up to dimension 47}, \href{https://arxiv.org/abs/2611.15243v2}{arXiv:2611.15243v2}, 2026.
+\bibitem{DSZ48} G. Dai, Y. Sun and Y. Zhang, \emph{The P\'olya--Szeg\H{o} buckling conjecture in dimensions forty-eight and above}, \href{https://arxiv.org/abs/2612.19973v1}{arXiv:2612.19973v1}, submitted 12 December 2026.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 10, in particular Sections 10.2, 10.6 and 10.21.
 \bibitem{VS} J. Van Schaftingen, \emph{Explicit approximation of the symmetric rearrangement by polarizations}, arXiv:0902.0637.
 \end{thebibliography}
